@@ -6,7 +6,7 @@ authors:
   - family-names: Li
     given-names: Zining
     affiliation: "Independent Researcher"
-version: "1.0.1"
+version: "1.0.2"
 date-released: "2026-12-14"
 license: MIT
 repository-code: "https://github.com/kingsgold/weak-schur-upper-bounds"
