@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\WS}{\mathrm{WS}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\title{Strict upper bounds for weak Schur numbers and optimal two-color shifted templates}
+\author{Zining Li\\\small Independent Researcher}
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $B_0 = 2$ and $B_f = f\,B_{f-1} + 2$ for $f \ge 1$. Refining the nested-differences inequality $\WS(k) \le k\,B_{k-1}$ of Masbatin~\cite{masbatin2026}, we prove that for every $k \ge 3$,
+\[
+  \WS(k) \le k\,B_{k-1} - 1 = 2\lfloor e\,k!\rfloor - 3.
+\]
+The proof removes the difference condition between pivots in a translated pattern by means of the identity $(2x - p) - q = (2x - q) - p$, accounts for unit deficits arising when exceptions are absent, and pairs the resulting recurrence with incoming and outgoing constraints at short lags ($1 \le r \le 10$). Equality at $N = k\,B_{k-1}$ is excluded independently of $k$ by a finite prefix search of length at most $20$ (or $22$ using lags up to $6$). The proof is formalized in Lean~4 (\texttt{v4.36.0}) and replayed through the kernel checker of \texttt{leaps-in-bounds} for $5 \le k \le 14$, depending only on Lean's standard axioms.
+
+For $k \in \{5,6,7\}$, deeper prefix enumerations in two separately implemented C++ search programs yield matching search-tree node counts and maximum depths, sharpening the upper bounds to $\WS(5) \le 644$, $\WS(6) \le 3908$, and $\WS(7) \le 27{,}396$. We also determine the exact asymptotic limits of two-new-color shifted templates with arbitrary integer bulk shifts and bounded boundary blocks: the optimal $(\text{width},\text{tail})$ pairs are $(10,2)$ for strong Schur colorings and $(13,8)$ for weak Schur colorings, both attained by known constructions. Finally, we record large families of alternative record-length colorings for $S(8)=5845$, $S(10)=62{,}373$, and $\WS(9)=23{,}382$, together with a note on bounded searches that reached near-misses without surpassing existing lower bounds.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+For a positive integer $k$, the $k$-th Schur number $S(k)$ is the largest integer $N$ such that $\{1,\dots,N\}$ can be partitioned into $k$ sum-free sets, i.e., colored with $k$ colors avoiding monochromatic solutions to $x + y = z$ ($x \le y$). The weak Schur number $\WS(k)$ replaces $x \le y$ by $x < y$, forbidding only monochromatic solutions with distinct summands. Exact values are known through $S(5) = 160$ and $\WS(4) = 66$, namely $S(k) = 1, 4, 13, 44, 160$ for $1 \le k \le 5$ and $\WS(k) = 2, 8, 23, 66$ for $1 \le k \le 4$~\cite{leaps}.
+
+Classically, Bornsztein proved $\WS(k) \le \lfloor k!\,k\,e\rfloor$, and Masbatin~\cite{masbatin2026} improved this bound to $\WS(k) \le k\,B_{k-1}$ via nested differences, where $B_0 = 2$ and $B_f = f\,B_{f-1} + 2$ for $f \ge 1$. Table~\ref{tab:baseline} displays the baseline recorded in \texttt{leaps-in-bounds}~\cite{leaps} (commit \texttt{ca50e0805a58}) alongside the new weak upper bounds established here. (Stronger upper bounds on $S(k)$ for $6 \le k \le 14$ follow by combining Tatarevic's upper bound on $R(3,3,3,3)$~\cite{tatarevic2026} with~\cite{schurcentred}; for reference, Table~\ref{tab:baseline} retains the values listed in \texttt{leaps-in-bounds}.)
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Bounds recorded in \texttt{leaps-in-bounds} (\texttt{ca50e0805a58}) and improved weak Schur upper bounds.}
+\label{tab:baseline}
+\begin{tabular}{r r r r r r r}
+\toprule
+$k$ & $S$ Lower & $S$ Upper & $\WS$ Lower & \shortstack[r]{Prev.\\Lean $U$} & \shortstack[r]{New\\Lean $U$} & \shortstack[r]{New\\C++ $U$} \\
+\midrule
+ 5 &        160 &             160 &       207 &            650 &            649 &        644 \\
+ 6 &        545 &            1836 &       650 &           3912 &           3911 &       3908 \\
+ 7 &       1778 &       12{,}853 &      2182 &      27{,}398 &      27{,}397 &  27{,}396 \\
+ 8 &       5845 &      102{,}880 &      7114 &     219{,}200 &     219{,}199 & --- \\
+ 9 &  18{,}920 &      925{,}921 & 23{,}382 &   1{,}972{,}818 &   1{,}972{,}817 & --- \\
+10 &  62{,}373 &    9{,}259{,}300 & 76{,}336 &  19{,}728{,}200 &  19{,}728{,}199 & --- \\
+11 & 207{,}248 &  101{,}852{,}301 & 249{,}494 & 217{,}010{,}222 & 217{,}010{,}221 & --- \\
+12 & 677{,}426 & 1{,}222{,}227{,}744 & 828{,}994 & 2{,}604{,}122{,}688 & 2{,}604{,}122{,}687 & --- \\
+13 & 2{,}233{,}525 & 15{,}888{,}960{,}673 & 2{,}709{,}706 & 33{,}853{,}594{,}970 & 33{,}853{,}594{,}969 & --- \\
+14 & 7{,}282{,}660 & 222{,}445{,}449{,}604 & 8{,}934{,}102 & 473{,}950{,}329{,}608 & 473{,}950{,}329{,}607 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sections~\ref{sec:deficits} and~\ref{sec:lean} prove $\WS(k) \le k\,B_{k-1} - 1 = 2\lfloor e\,k!\rfloor - 3$ for every $k \ge 3$ and describe its Lean~4 formalization. For $k \in \{1,2\}$, $k\,B_{k-1}$ equals $\WS(1)=2$ and $\WS(2)=8$, so $k \ge 3$ is best possible for the strict inequality. Section~\ref{sec:sharp} establishes $\WS(5) \le 644$, $\WS(6) \le 3908$, and $\WS(7) \le 27{,}396$ via two independent C++ searches. Section~\ref{sec:templates} proves that $(10,2)$ and $(13,8)$ are the largest possible $(\text{width},\text{tail})$ parameters in two-new-color shifted templates with arbitrary bulk integer shifts and bounded boundary blocks, matching constructions of Bengone et al.~\cite{bengone2026} and Rowley~\cite{rowley2020,ageron2022}. Section~\ref{sec:witnesses} documents alternative zero-conflict colorings of length $S(8)=5845$, $S(10)=62{,}373$, and $\WS(9)=23{,}382$, together with a brief summary of bounded near-miss searches.
+
+\section{Translated patterns and short-lag budgets}\label{sec:deficits}
+
+Fix integers $k \ge 3$ and $N \ge 1$, and let $\chi : \{1,\dots,N\} \to \{0,\dots,k-1\}$ be a weak $k$-coloring avoiding monochromatic triples $x + y = z$ with $x < y$. Recall $B_0 = 2$ and $B_f = f\,B_{f-1} + 2$ ($f \ge 1$).
+
+Let $P = \{(p_1, a_1), \dots, (p_t, a_t)\}$ be a nonempty finite set of pairs with distinct nonnegative integer pivots $p_i$ and distinct colors $a_i$. Write $\max P = \max_i p_i$, $U = \{a_1,\dots,a_t\}$ ($|U| = t$), and $f = k - t$. Define
+\[
+  S(P) = \bigl\{\, x \in \ZZ : \max P < x \le N \ \text{and}\ \chi(x - p_i) = a_i \text{ for all } (p_i, a_i) \in P \,\bigr\}.
+\]
+In contrast to~\cite{masbatin2026} (condition~(c) in \nolinkurl{WeakSchurUpperBound.lean}~\cite{leaps}), no hypothesis is imposed on the colors of differences $p_i - p_j$ between pivots.
+
+\begin{lemma}\label{lem:unique-exc}
+Assume $S(P)$ is nonempty and let $x = \min S(P)$. If $y \in S(P)$ satisfies $y > x$ and $\chi(y - x) \in U$, then $y = 2x - p$ for the unique $(p,a) \in P$ with $\chi(y - x) = a$. Conversely, if $y = 2x - p \in S(P)$ for some $(p,a) \in P$, then $y > x$ and $\chi(y - x) = a \in U$.
+\end{lemma}
+
+\begin{proof}
+Suppose $y \in S(P)$ satisfies $y > x$ and $\chi(y - x) = a$ where $(p,a) \in P$. Both $x - p \ge 1$ and $y - p \ge 1$ have color $a$, and $(x - p) + (y - x) = y - p$. Since $\chi$ avoids weak monochromatic sums, the two summands coincide: $x - p = y - x$, giving $y = 2x - p$.
+
+To see that at most one pivot yields a point in $S(P)$, suppose $y_p = 2x - p$ and $y_q = 2x - q$ both lie in $S(P)$ for distinct pairs $(p,a), (q,b) \in P$ ($a \ne b$). Since $p < x$ and $q < x$, the integer
+\[
+  y_p - q = (2x - p) - q = (2x - q) - p = y_q - p
+\]
+is positive and receives both color $b$ (since $y_p \in S(P)$) and color $a$ (since $y_q \in S(P)$), contradicting $a \ne b$. Conversely, if $2x - p \in S(P)$ with $(p,a) \in P$, then $p < x$ gives $2x - p > x$ and $(2x - p) - x = x - p$, which has color $a$.
+\end{proof}
+
+\begin{proposition}\label{prop:deficit}
+Put $D = k\,B_{k-1} - N$. For every nonempty pattern $P$ on $t$ distinct colors with $f = k - t$, we have $|S(P)| \le B_f$. Setting $\Delta(P) = B_f - |S(P)| \ge 0$, whenever $S(P)$ is nonempty with $x = \min S(P)$,
+\begin{equation}\label{eq:deficit}
+  \Delta(P) = \mathbf{1}_{\{\forall (p,a)\in P,\, 2x - p \notin S(P)\}} + \sum_{b \notin U} \Delta\bigl(P \cup \{(x,b)\}\bigr).
+\end{equation}
+For singletons $P_a = \{(0,a)\}$, the root deficits $d_a = \Delta(P_a) = B_{k-1} - |\chi^{-1}(a)|$ satisfy $\sum_{a=0}^{k-1} d_a = D$.
+\end{proposition}
+
+\begin{proof}
+Every $y \in S(P) \setminus \{x\}$ either has $\chi(y - x) \notin U$, in which case $y \in S(P \cup \{(x,b)\})$ uniquely for $b = \chi(y - x)$, or has $\chi(y - x) \in U$, which by Lemma~\ref{lem:unique-exc} occurs if and only if $y = 2x - p \in S(P)$ for some $(p,a) \in P$ (and for at most one such pair). Hence
+\[
+  |S(P)| = 1 + \mathbf{1}_{\{\exists (p,a)\in P,\, 2x - p \in S(P)\}} + \sum_{b \notin U} |S(P \cup \{(x,b)\})|.
+\]
+When $f = 0$, no unused color remains, giving $|S(P)| \le 2 = B_0$; downward induction using $B_f = f\,B_{f-1} + 2$ yields $|S(P)| \le B_f$ in general. Subtracting from $B_f = 2 + \sum_{b \notin U} B_{f-1}$ establishes~\eqref{eq:deficit}.
+\end{proof}
+
+Thus any nonempty pattern $P$ whose minimum $x$ admits no candidate $2x - p \in S(P)$ contributes at least one unit to $\Delta(P)$. Next, for each lag $1 \le r \le N/2$, write $a = \chi(r)$, $m_r = \mathbf{1}_{\chi(2r) \ne a}$, $h_r = |\{i \in \{1,\dots,r\} : \chi(i) = a\}|$, and $t_r = |\{i \in \{N - r + 1,\dots,N\} : \chi(i) = a\}|$. For every color $b \ne a$, define the two-pivot incoming and outgoing patterns
+\[
+  P_{r,b}^{-} = \{(r, b), (0, a)\}, \qquad P_{r,b}^{+} = \{(r, a), (0, b)\}.
+\]
+
+\begin{proposition}\label{prop:lags}
+For every $1 \le r \le N/2$ with $a = \chi(r)$,
+\begin{align}
+  m_r + \sum_{b \ne a} \Delta(P_{r,b}^{-}) &= d_a + h_r - 1, \label{eq:inlag}\\
+  m_r + \sum_{b \ne a} \Delta(P_{r,b}^{+}) &= d_a + t_r - 1 \le d_a + T_r - 1, \label{eq:outlag}
+\end{align}
+where $T_r$ is the maximum cardinality of a subset $A \subseteq \{1,\dots,r\}$ containing no pair $u < v$ with $\chi(v - u) = a$.
+\end{proposition}
+
+\begin{proof}
+If $x < y$ both have color $a$ and $y - x = r$, then avoiding the weak monochromatic triple $x + r = y$ forces $x = r$, so $(r, 2r)$ is the unique distance-$r$ pair in $\chi^{-1}(a)$. Every $s \in \chi^{-1}(a)$ with $s > r$ therefore has $\chi(s - r) \ne a$, except possibly $s = 2r$ (when $\chi(2r) = a$, counted as $1 - m_r$). Summing over $b \ne a$ gives $\sum_{b \ne a} |S(P_{r,b}^{-})| = |\chi^{-1}(a)| - h_r - (1 - m_r) = B_{k-1} - d_a - h_r - (1 - m_r)$. Subtracting from $(k - 1)B_{k-2} = B_{k-1} - 2$ yields~\eqref{eq:inlag}.
+
+Symmetrically, every $s \in \chi^{-1}(a)$ with $s \le N - r$ satisfies $\chi(s + r) \ne a$ (giving $s + r \in S(P_{r,\chi(s+r)}^{+})$) unless $s = r$ and $\chi(2r) = a$, yielding the equality in~\eqref{eq:outlag}. Finally, if $s, s' \in \{N - r + 1,\dots,N\} \cap \chi^{-1}(a)$ satisfy $s < s'$, then $s' - s < r < s$, so avoiding $(s' - s) + s = s'$ forces $\chi(s' - s) \ne a$. Translating by $-(N - r)$ embeds $\{N - r + 1,\dots,N\} \cap \chi^{-1}(a)$ into a difference-$a$-free subset of $\{1,\dots,r\}$, giving $t_r \le T_r$.
+\end{proof}
+
+Budgets for distinct lags, orientations, or roots are never added together because the corresponding sub-patterns can intersect; each constraint is evaluated separately. To illustrate the propagation when $D = 0$, put $\chi(1) = A$. Zero deficit at $P_A = \{(0,A)\}$ forces $\chi(2) = A$ by~\eqref{eq:deficit}. At $r = 2$, the incoming budget~\eqref{eq:inlag} has slack $h_2 - 1 = 1$ (since $h_2 = 2$) and leaves $\chi(4)$ free, whereas on the outgoing side $T_2 = 1$ (as $2 - 1 = 1$ has color $A$), so~\eqref{eq:outlag} gives $m_2 \le 0$ and forces $\chi(4) = A$. Since $1 + 2 = 3$, position $3$ takes a new color $B$, forcing $\chi(6) = B$ via~\eqref{eq:deficit}. At $r = 1$ ($\chi(1) = A$), $T_1 = 1$ in~\eqref{eq:outlag} forces $\Delta(P_{1,B}^{+}) = 0$ for $P_{1,B}^{+} = \{(1,A), (0,B)\}$. Since $P_{1,B}^{+}$ first occurs at $x = 3$,~\eqref{eq:deficit} requires an exception in $\{2 \cdot 3 - 0, 2 \cdot 3 - 1\} = \{6, 5\}$. As $6 \in S(P_{1,B}^{+})$ would force $\chi(5) = A$ (impossible since $1 + 4 = 5$), we must have $5 \in S(P_{1,B}^{+})$ and hence $\chi(5) = B$; further propagation soon exhausts all branches.
+
+\section{Strict upper bound for all $k \ge 3$ and Lean~4 proof}\label{sec:lean}
+
+\begin{theorem}\label{thm:general}
+For every $k \ge 3$,
+\[
+  \WS(k) \le k\,B_{k-1} - 1 = 2\lfloor e\,k!\rfloor - 3.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose $\WS(k) \ge N = k\,B_{k-1}$, so $D = 0$ and $d_a = 0$ for every color $a$. Since $k \ge 3$, we have $N = k\,B_{k-1} \ge 3\,B_2 = 30$; in particular, every prefix length $n \le 20$ satisfies $n \le N$ and every lag $1 \le r \le 10$ satisfies $1 \le r \le N/2$, as required by Proposition~\ref{prop:lags}.
+
+For any partial coloring (prefix) $w = w_1\dots w_n$ of length $n \le 20$ and any pattern $P$, let $\Delta_{\text{obs}}(P)$ be the lower bound on $\Delta(P)$ computed recursively via~\eqref{eq:deficit} using only coordinates $x \le n$ already confirmed to lie in $S(P)$ (i.e., $x - p_i \le n$ and $w_{x - p_i} = a_i$ for all $(p_i, a_i) \in P$), scoring the indicator as $1$ only when every exception $y = 2x - p$ already has some $p_i$ with $y - p_i \le n$ and $w_{y - p_i} \ne a_i$, and restricting children to colors observed in $w$. Since unobserved colors and coordinates beyond $n$ contribute nonnegative deficit, $\Delta_{\text{obs}}(P) \le \Delta(P)$.
+
+Starting from the empty word, we extend each surviving prefix $w$ of length $n < 20$ to position $n' = n + 1$ with color $c \in \{0,\dots,m\}$ (where $m$ is the number of colors in $w$, assigning label $m$ to a new color), pruning $w' = w c$ whenever one of the following holds:
+\begin{enumerate}
+\item $x + y = n'$ for some $1 \le x < y$ with $w_x = w_y = c$;
+\item some root color $a$ present in $w'$ satisfies $\Delta_{\text{obs}}(\{(0,a)\}) \ge 1$;
+\item some lag $1 \le r \le \min(10,n')$ with $a = w'_r$ satisfies $m_r^{\text{obs}} + \sum_{b \ne a} \Delta_{\text{obs}}(P_{r,b}^{-}) \ge h_r$ (setting $m_r^{\text{obs}} = 1$ only when $2r \le n'$ and $w'_{2r} \ne a$), contradicting~\eqref{eq:inlag}; or
+\item some lag $1 \le r \le \min(10,n')$ with $a = w'_r$ satisfies $m_r^{\text{obs}} + \sum_{b \ne a} \Delta_{\text{obs}}(P_{r,b}^{+}) \ge T_r$, contradicting~\eqref{eq:outlag}.
+\end{enumerate}
+
+Using lags $1 \le r \le 6$, \texttt{strict.py} already empties the prefix tree at length $22$, with surviving counts at lengths $1,\dots,22$ given by
+\[
+  1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 9, 17, 52, 204, 328, 487, 129, 13, 31, 1, 1, 0.
+\]
+Using lags $1 \le r \le 10$, \texttt{gen\_lean\_cert.py} produces a finite refutation tree of depth at most $20$ containing $741$ branch nodes, $444$ triple leaves, $1057$ root failures, $4$ incoming-lag failures, and $2082$ outgoing-lag failures. Finally, solving $B_f = f\,B_{f-1} + 2$ ($B_0 = 2$) gives $B_f = 2 f! \sum_{i=0}^f \frac{1}{i!}$. Dividing by $2$ shows $B_k/2 \in \ZZ$ and $0 < k! \sum_{i > k} \frac{1}{i!} < 1$ for $k \ge 1$, so $\lfloor e\,k!\rfloor = B_k / 2$. Together with $k\,B_{k-1} = B_k - 2$, this gives $k\,B_{k-1} - 1 = 2\lfloor e\,k!\rfloor - 3$.
+\end{proof}
+
+\subsection*{Formalization in Lean~4}
+
+Theorem~\ref{thm:general} is formalized in \nolinkurl{WeakSchurStrictUpperBound.lean} (Lean~\texttt{v4.36.0}) against commit \texttt{ca50e0805a58} of \texttt{daniel-munro/leaps-in-bounds}~\cite{leaps}, matching the repository's \nolinkurl{LeapsInBounds.Schur.WeakUpperBound} specification.
+
+The formalization separates the general soundness proof from the finite tree check. First, \texttt{pat\_card\_le} formalizes Lemma~\ref{lem:unique-exc} and Proposition~\ref{prop:deficit} over \texttt{Finset}, while \texttt{root\_cost\_zero}, \texttt{incoming\_lag\_budget}, and \texttt{outgoing\_lag\_budget} establish~\eqref{eq:inlag} and~\eqref{eq:outlag} using a structurally recursive fuel-indexed independent-set bound \texttt{maxIndepAux} so kernel reduction does not block on well-founded recursion. Next, explicit boolean checkers (\texttt{checkCost}, \texttt{checkCostKids}, \texttt{checkOutKids}, \texttt{checkChildren}, \texttt{checkRefute}) evaluate \texttt{CostTree} and \texttt{RefuteTree} terms directly via \texttt{Nat.blt}, \texttt{Nat.ble}, \texttt{List.elem}, and structural recursion \texttt{noEarlierLoop}. Finally, \texttt{gen\_lean\_cert.py} extracts $515$ compact subtrees dispatched through a balanced binary split on \texttt{Nat.blt id mid} so each file pair complies with the repository's $500{,}000$-byte evidence limit.
+
+All finite obligations are discharged by kernel \texttt{decide} within Lean's default heartbeat budget ($200{,}000$), with zero uses of \texttt{sorry}, \texttt{native\_decide}, or heartbeat overrides. Both \texttt{lake build} on \nolinkurl{LeapsInBounds.Proofs.WeakSchurStrictUpperBound} and the repository's \texttt{check\_lean.lean} validator succeed on all ten certificates (\nolinkurl{weak-schur-5-upper-649.yml} through \nolinkurl{weak-schur-14-upper-473950329607.yml}). Direct \texttt{\#print axioms} checks verify that \texttt{weakSchur\_lt}, \texttt{weakUpperBound\_strict}, and \texttt{weakUpper\_5\_649} through \nolinkurl{weakUpper\_14\_473950329607} depend only on \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\section{Sharp finite C++ bounds for $k = 5, 6, 7$}\label{sec:sharp}
+
+\begin{theorem}\label{thm:sharp}
+$\WS(5) \le 644$, $\WS(6) \le 3908$, and $\WS(7) \le 27{,}396$.
+\end{theorem}
+
+To sharpen Theorem~\ref{thm:general} for $k \in \{5,6,7\}$, assume $\chi$ witnesses $\WS(k) \ge N = k\,B_{k-1} - D$. Since any valid coloring of $\{1,\dots,N\}$ restricts to $\{1,\dots,N-1\}$, excluding $N$ excludes all larger lengths. Fix a prefix horizon $H$ ($2L \le H \le N/2$) and lag bound $L$, and enumerate all weak compositions $(d_0,\dots,d_{k-1})$ of $D$ representing the root deficits ($d_c = B_{k-1} - |\chi^{-1}(c)|$ in order of first appearance). When extending a prefix $w$, constraint propagation applies three necessary rules:
+\begin{enumerate}
+\item if $x + y = z$ ($x < y$) already assigns the same color to two entries, forbid that color from the third;
+\item when every exception coordinate $y = 2x - p$ of an activated pattern is ruled out (treating any $y > H$ as remaining open), debit that group's remaining deficit budget by $1$ and prune if negative;
+\item when a group's remaining deficit is $0$ and only one exception position $y$ remains open (and $y \le H$), force the required colors at $y$.
+\end{enumerate}
+
+Two independent C++ solvers implement this propagation: \texttt{deficit.cpp} (tracking active patterns per deficit composition) and \texttt{joint.cpp} (tracking color-indexed lookahead events, using $H \le N/2$ so every forced exception $y \le 2H$ lies in $\{1,\dots,N\}$). As a sanity check, both solvers allow the unique weak $2$-coloring \texttt{11212221} to survive at $k=2, H=8, L=4, D=0$ (where $H = 8$ covers the entire candidate length). For every exclusion in Table~\ref{tab:sharp}, $2H \le N$ holds with wide margin (indeed $2 \cdot \text{deepest} \le H$ in all three cases). On the instances in Table~\ref{tab:sharp}, both programs exhaust every composition vector and return identical total node counts and deepest prefix lengths.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Exact dual-solver verification of Theorem~\ref{thm:sharp} using \texttt{deficit.cpp} and \texttt{joint.cpp}.}
+\label{tab:sharp}
+\begin{tabular}{r r r r r r r r r}
+\toprule
+$k$ & \shortstack[r]{Excl.\\$N$} & \shortstack[r]{Upper\\bound} & \shortstack[r]{Horiz.\\$H$} & \shortstack[r]{Lags\\$L$} & $D$ & Vectors & \shortstack[r]{Total nodes\\(both solvers)} & \shortstack[r]{Deepest\\prefix} \\
+\midrule
+5 &     645 &     644 & 270 &  8 & 5 & 126 & 279,755,466 & 119 \\
+6 &    3909 &    3908 & 410 &  9 & 3 &  56 & 214,704,688 & 203 \\
+7 & 27{,}397 & 27{,}396 & 690 & 10 & 1 &   7 &   6,406,193 & 319 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Optimal two-new-color shifted templates}\label{sec:templates}
+
+Consider symbolic template rules expanding a strong $k$-coloring base word of length $p$ into a coloring of $\{1,\dots,pq+b\}$ ($b \ge 0$) using two new ordinary colors $A, B$ together with special symbols $X_j$ ($1 \le j \le p$) representing base position $j$. An assignment is legal if for every tested triple $x + y = z$ ($x \le y$ for strong output; $x < y$ for weak output), the three symbols are neither all $A$ nor all $B$, and whenever all three are special their indices satisfy $j_x + j_y = j_z$. Assume that for some integer boundary parameter $h \ge 1$ satisfying $p \ge 10h + 100$, the interior \emph{bulk} rows $h+1,\dots,p-h$ are translation-invariant: each column $u \in \{1,\dots,q\}$ is either fixed to $A$ or $B$, or assigned $X_{i + d_u}$ in row $i$ for a fixed shift $d_u \in \ZZ$ ($|d_u| \le h$ by legality). The $h$ initial rows, $h$ final rows, and length-$b$ tail may carry arbitrary legal symbols, and no a~priori uniform bound is assumed on $d_u$.
+
+\begin{theorem}\label{thm:templates}
+Under arbitrary finite integer bulk shifts and arbitrary legal boundary and tail rows ($p \ge 10h + 100$):
+\begin{enumerate}
+\item for strong Schur output, $q \le 10$, and if $q = 10$ then $b \le 2$;
+\item for weak Schur output, $q \le 13$, and if $q = 13$ then $b \le 8$.
+\end{enumerate}
+Both extremes $(10,2)$~\cite{bengone2026} and $(13,8)$~\cite{ageron2022,rowley2020} are attained.
+\end{theorem}
+
+\begin{proof}[Proof outline and finite verifications]
+Identify columns $1,\dots,q$ with $\ZZ/q\ZZ$ (taking $q \equiv 0$), and write $R_A, R_B, T \subseteq \ZZ/q\ZZ$ for the bulk residue classes, where $T$ denotes special columns. Define the bulk displacement $f(u) = u - q(1 + d_u)$ ($u \in T$). Testing sums across early bulk rows shows that $R_A$ and $R_B$ are sum-free modulo $q$, $0 \in T$, $f(0) = 0$, $T$ contains no nontrivial subgroup of $\ZZ/q\ZZ$, and $f$ is $\ZZ$-additive on $T$, meaning $f(u) + f(v) = f((u + v) \bmod q)$ whenever $u, v, (u+v)\bmod q \in T$.
+
+Fixing the common base index $J = 4h + 3$, all elements $qJ + f(u)$ ($u \in T$) lie in the bulk and carry symbol $X_J$. Any positive difference $|f(u) - f(v)|$ ($u \ne v \in T$) must therefore be ordinary, since otherwise the special indices would satisfy $J + j = J$ with $j \ge 1$, impossible. Coloring the complete graph on $T$ by the ordinary colors of $|f(u) - f(v)|$ avoids monochromatic triangles, forcing $|T| \le R(3,3) - 1 = 5$ in the strong case. Repeatedly picking an uncovered residue $x$ deletes $|x + T| \le 5$ elements and forces its positive differences with earlier choices to form a triangle-free $2$-coloring; thus at most $5$ picks occur and $q \le 25$. In the weak case, an additive subset of size at least $5$ inside one ordinary color forces a monochromatic difference among differences, giving $|T| \le 9$; moreover $(R_A - R_A) \cap (R_B - R_B)$ contains no nonzero $d$, implying $|R_A||R_B| \le q$ and hence $q \le 22$.
+
+The remaining finite analysis is checked by three standalone Python scripts without external SAT solvers:
+\begin{itemize}
+\item \emph{Strong case (\texttt{shift\_bound.py}):} Enumerating all disjoint sum-free pairs $(R_A,R_B)$ with $|T| \le 5$ and $10 \le q \le 25$ eliminates every width $11 \le q \le 25$ ($0$ survivors) and leaves $8$ pairs at $q = 10$, reducing to two orbits under units and color exchange: $T = \{0,1,3,4,8\}$ and $T = \{0,1,3,4,9\}$. On the first orbit, $\ZZ$-additivity via $1+3 \equiv 4$, $4+4 \equiv 8$, and $8+3 \equiv 1 \pmod{10}$ forces $f(4) = -2a$, $f(1) = -3a$, and $f(8) = -4a$ ($a = f(3) \ne 0$), so the positive distances $|f(u) - f(v)|$ realize all five multiples $|a|, 2|a|, \dots, 5|a|$, contradicting $S(2) = 4$. On the second orbit, for tail $b \ge 3$, difference and sum constraints reduce admissible first rows to $2, 8, 4, 10$ candidates across units $u \in \{1,3,7,9\}$, and forward row extension finds $0$ walks reaching the bulk (whereas tail $2$ reaches the bulk).
+\item \emph{Weak case (\texttt{weak\_bound.py}, \texttt{weak\_ends.py}):} Across $13 \le q \le 22$, unit-orbit, modular-triangle, rational additivity nullspace, and distance checks leave $0$ solutions for $14 \le q \le 22$ and $10$ unit-orbit solutions at $q = 13$ (survivor counts along the four filters are $299, 169, 11, 10$). Both orientations yield $20$ signed normalized rays; in every ray eliminated by the normalized walk to the bulk, $5 \in T$ with normalized displacement $5$ forces $5 d \le 13 h$, ensuring that $p \ge 10h + 100$ provides enough rows for the walk to reach the bulk, leaving $17$ surviving rays. Because boundary inequalities at depths $H \le 52$ stabilize once every nonzero coordinate scale exceeds $52$ (i.e., $d \ge 53$), testing integer scales $1 \le d \le 65$ ($13 \nmid d$) covers all $d \ge 1$; at tail $b = 9$, testing prefix/suffix blocks of depths $13, 26, 39, 52$ gives $1020, 340, 40, 2, 0$ remaining configurations (while tail $b = 8$ survives).
+\end{itemize}
+Together, these finite checks complete the proof.
+\end{proof}
+
+\section{Alternative constructions and bounded searches}\label{sec:witnesses}
+
+We record three explicit zero-conflict colorings under \texttt{certificates/} derived via block-product union enlargement and Rowley doubling~\cite{masbatin2026,rowley2020}:
+\begin{itemize}
+\item $S(8) = 5845$ (\texttt{witness\_S8\_5845.txt}): block width $4095$ plus tail $1750$; \texttt{check\_boxes.py} verifies $0$ union violations across all $2^{1176} 3^{40}$ block-coordinate choices (inequivalent up to color permutation), differing from the seed coloring at $1216$ positions.
+\item $S(10) = 62{,}373$ (\texttt{witness\_S10\_62373.txt}): width $43{,}713$ plus tail $18{,}660$; \texttt{check\_boxes.py} verifies $0$ union violations across $2^{19006} 3^{1504}$ inequivalent labelings ($20{,}510$ changed positions).
+\item $\WS(9) = 23{,}382$ (\texttt{witness\_WS9\_23382.txt}): obtained by applying Rowley's weak doubling construction to \texttt{witness\_S8\_5845.txt} ($0$ weak triples).
+\end{itemize}
+
+\begin{remark}
+Bounded heuristic, tabu, and SAT searches on open Schur targets did not surpass any recorded lower bound. Notable near-misses reached within time limits were $2$ monochromatic conflicts at $S(6) = 546$, a single weak monochromatic sum $4 + 8 = 12$ (in color $2$) at $\WS(5) = 208$, a single weak monochromatic sum $28 + 623 = 651$ (in color $4$) at $\WS(6) = 651$, and a width-$4096$ strong template repair missing only two special sums ($1751+1751=3502$ and $1751+2345=4096$), while a direct upper-bound exclusion search for $\WS(7) \le 27{,}395$ timed out. None of these bounded runs rules out larger colorings.
+\end{remark}
+
+\section{Artifact verification}\label{sec:repro}
+
+All finite claims are reproduced by running \texttt{python3 -B verify\_all.py}, which runs the Python scripts in \texttt{scripts/}, checks \nolinkurl{checks/lean_check.txt} against the Lean proof and $500{,}000$-byte evidence cap, verifies agreement between \nolinkurl{checks/sharp_deficit.txt} and \nolinkurl{checks/sharp_joint.txt} alongside fresh \texttt{g++ -O3} $\WS(2) = 8$ sanity checks, validates all three witness files, and lints this manuscript, writing \texttt{verification\_report.json}. Multi-core re-execution of the C++ searches is provided via \texttt{--replay-fast} and \texttt{--replay-sharp}.
+
+\section*{Acknowledgments}
+
+Parts of the computational searches, proof refactoring, and Lean~4 formalization were carried out with AI assistance under the author's direction.
+
+\begin{thebibliography}{9}
+
+\bibitem{ageron2022}
+R.~Ageron, P.~Casteras, T.~Pellerin, Y.~Portella, A.~Rimmel, and J.~Tomasik,
+\emph{New lower bounds for Schur and weak Schur numbers},
+arXiv:2112.03175v2 (2022).
+
+\bibitem{bengone2026}
+N.~Bengone, A.~Brouk, M.~Grinsztajn, T.~Helbert, B.~Lugherini, A.~Rimmel, and J.~Tomasik,
+\emph{Shifted S-templates and improved lower bounds for Schur numbers},
+arXiv:2607.15034v1 (2026).
+
+\bibitem{schurcentred}
+Centred Schur upper bound project,
+\url{https://github.com/mysticflounder/schur-centred-bound} (commit \texttt{bc0038409fccc3}).
+
+\bibitem{masbatin2026}
+L.~Masbatin,
+\emph{Schur and weak Schur numbers: state of the art, ten new lower bounds, five new templates, and new upper bounds on both, with $\WS(k) \le 2\lfloor k!e\rfloor - 2$},
+Zenodo doi: \href{https://doi.org/10.5281/zenodo.24688855}{10.5281/zenodo.24688855} (2026); Lean~4 proof in \nolinkurl{LeapsInBounds.Proofs.WeakSchurUpperBound}.
+
+\bibitem{leaps}
+D.~Munro et al.,
+\emph{Leaps in Bounds},
+\url{https://github.com/daniel-munro/leaps-in-bounds} (commit \nolinkurl{ca50e0805a58db3c587b2341baa3305013004ddb}, December 2026).
+
+\bibitem{rowley2020}
+F.~Rowley,
+\emph{New lower bounds for weak Schur partitions},
+arXiv:2011.11292 (2020).
+
+\bibitem{tatarevic2026}
+M.~Tatarevic,
+\emph{An upper bound of $61$ for the Ramsey number $R(3,3,3,3)$},
+arXiv:2610.36648v2 (2026).
+
+\end{thebibliography}
+
+\end{document}

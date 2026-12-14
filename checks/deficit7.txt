@@ -1,0 +1,7 @@
+k=7 H=690 lags=10 deficits= 0 0 0 0 0 0 1: nodes=14 deepest=11 excluded
+k=7 H=690 lags=10 deficits= 0 0 0 0 0 1 0: nodes=14 deepest=11 excluded
+k=7 H=690 lags=10 deficits= 0 0 0 0 1 0 0: nodes=14 deepest=11 excluded
+k=7 H=690 lags=10 deficits= 0 0 0 1 0 0 0: nodes=14 deepest=11 excluded
+k=7 H=690 lags=10 deficits= 0 0 1 0 0 0 0: nodes=15 deepest=11 excluded
+k=7 H=690 lags=10 deficits= 0 1 0 0 0 0 0: nodes=23 deepest=15 excluded
+k=7 H=690 lags=10 deficits= 1 0 0 0 0 0 0: nodes=6406099 deepest=319 excluded

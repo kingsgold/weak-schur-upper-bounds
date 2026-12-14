@@ -1,0 +1,76 @@
+{
+  "checks": {
+    "strict_py": {
+      "passed": true,
+      "max_len": 22
+    },
+    "gen_lean_cert": {
+      "passed": true,
+      "summary": "CERT_OK lags=10 max_len=20 branches=741 triples=444 roots=1057 in_lags=4 out_lags=2082 chunks=515 top_w=16"
+    },
+    "lean_bundle": {
+      "passed": true,
+      "lean_lines": 2782,
+      "lean_bytes": 313572,
+      "yaml_count": 10,
+      "max_evidence_bytes_ok": true,
+      "check_lean_output": "{}",
+      "axioms_only_standard": true,
+      "upstream_tracked_clean": true
+    },
+    "sharp_cpp": {
+      "passed": true,
+      "agree": true,
+      "controls": {
+        "deficit": "11212221",
+        "joint": "11212221"
+      },
+      "cases": {
+        "5": {
+          "vectors": 126,
+          "nodes": 279755466,
+          "deepest": 119
+        },
+        "6": {
+          "vectors": 56,
+          "nodes": 214704688,
+          "deepest": 203
+        },
+        "7": {
+          "vectors": 7,
+          "nodes": 6406193,
+          "deepest": 319
+        }
+      }
+    },
+    "shift_bound": {
+      "passed": true
+    },
+    "weak_bound": {
+      "passed": true
+    },
+    "weak_ends": {
+      "passed": true
+    },
+    "check_boxes": {
+      "passed": true
+    },
+    "witnesses": {
+      "passed": true,
+      "outputs": [
+        "S(8): length=5845, alphabet=1..8, monochromatic triples=0",
+        "S(10): length=62373, alphabet=1..10, monochromatic triples=0",
+        "WS(9): length=23382, alphabet=1..9, monochromatic triples=0"
+      ]
+    },
+    "paper_tex": {
+      "passed": true,
+      "lines": 283,
+      "labels": 18,
+      "refs": 15,
+      "bib_items": 7
+    }
+  },
+  "all_passed": true,
+  "elapsed_seconds": 27.35
+}

@@ -1,0 +1,1 @@
+k=6 H=410 lags=9 loss<=2 nodes=5127721 deepest=163 excluded

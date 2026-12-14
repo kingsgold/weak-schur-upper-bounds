@@ -1,0 +1,49 @@
+checked_count=10
+weak-schur-5-upper-649: LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_5_649 -> args=[5, 649]
+weak-schur-6-upper-3911: LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_6_3911 -> args=[6, 3911]
+weak-schur-7-upper-27397: LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_7_27397 -> args=[7, 27397]
+weak-schur-8-upper-219199: LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_8_219199 -> args=[8, 219199]
+weak-schur-9-upper-1972817: LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_9_1972817 -> args=[9, 1972817]
+weak-schur-10-upper-19728199: LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_10_19728199 -> args=[10, 19728199]
+weak-schur-11-upper-217010221: LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_11_217010221 -> args=[11, 217010221]
+weak-schur-12-upper-2604122687: LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_12_2604122687 -> args=[12, 2604122687]
+weak-schur-13-upper-33853594969: LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_13_33853594969 -> args=[13, 33853594969]
+weak-schur-14-upper-473950329607: LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_14_473950329607 -> args=[14, 473950329607]
+check_lean_rc=0
+check_lean_output={}
+
+=== AXIOMS ===
+'LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakSchur_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpperBound_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_5_649' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_6_3911' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_7_27397' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_8_219199' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_9_1972817' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_10_19728199' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_11_217010221' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_12_2604122687' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_13_33853594969' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_14_473950329607' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

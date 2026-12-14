@@ -1,0 +1,11 @@
+Title: Strict upper bounds for weak Schur numbers and optimal two-color shifted templates
+Author: Zining Li (Independent Researcher)
+Primary category: math.CO
+Cross-list: cs.LO
+MSC classes: 05D10, 11B75, 68R05, 68V15
+
+Plain-text / MathJax abstract (ready to paste):
+
+Let B_0 = 2 and B_f = f * B_{f-1} + 2 for f >= 1. Refining the nested-differences inequality WS(k) <= k * B_{k-1} of Masbatin (2026), we prove that for every k >= 3, WS(k) <= k * B_{k-1} - 1 = 2 * floor(e * k!) - 3. The proof removes the difference condition between pivots in a translated pattern by means of the identity (2x - p) - q = (2x - q) - p, accounts for unit deficits arising when exceptions are absent, and pairs the resulting recurrence with incoming and outgoing constraints at short lags (1 <= r <= 10). Equality at N = k * B_{k-1} is excluded independently of k by a finite prefix search of length at most 20 (or 22 using lags up to 6). The proof is formalized in Lean 4 (v4.36.0) and replayed through the kernel checker of leaps-in-bounds for 5 <= k <= 14, depending only on Lean's standard axioms.
+
+For k in {5, 6, 7}, deeper prefix enumerations in two separately implemented C++ search programs yield matching search-tree node counts and maximum depths, sharpening the upper bounds to WS(5) <= 644, WS(6) <= 3908, and WS(7) <= 27396. We also determine the exact asymptotic limits of two-new-color shifted templates with arbitrary integer bulk shifts and bounded boundary blocks: the optimal (width, tail) pairs are (10, 2) for strong Schur colorings and (13, 8) for weak Schur colorings, both attained by known constructions. Finally, we record large families of alternative record-length colorings for S(8) = 5845, S(10) = 62373, and WS(9) = 23382, together with a note on bounded searches that reached near-misses without surpassing existing lower bounds.

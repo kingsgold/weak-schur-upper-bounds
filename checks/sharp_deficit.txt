@@ -1,0 +1,189 @@
+k=5 H=270 lags=8 deficits= 5 0 0 0 0: nodes=575141 deepest=83 excluded
+k=5 H=270 lags=8 deficits= 4 1 0 0 0: nodes=6047264 deepest=86 excluded
+k=5 H=270 lags=8 deficits= 4 0 1 0 0: nodes=2715270 deepest=85 excluded
+k=5 H=270 lags=8 deficits= 4 0 0 1 0: nodes=2254297 deepest=95 excluded
+k=5 H=270 lags=8 deficits= 4 0 0 0 1: nodes=1613001 deepest=84 excluded
+k=5 H=270 lags=8 deficits= 3 2 0 0 0: nodes=15089774 deepest=94 excluded
+k=5 H=270 lags=8 deficits= 3 1 1 0 0: nodes=15538914 deepest=101 excluded
+k=5 H=270 lags=8 deficits= 3 1 0 1 0: nodes=13705866 deepest=103 excluded
+k=5 H=270 lags=8 deficits= 3 1 0 0 1: nodes=9796322 deepest=105 excluded
+k=5 H=270 lags=8 deficits= 3 0 2 0 0: nodes=2902313 deepest=95 excluded
+k=5 H=270 lags=8 deficits= 3 0 1 1 0: nodes=5665792 deepest=95 excluded
+k=5 H=270 lags=8 deficits= 3 0 1 0 1: nodes=4028854 deepest=97 excluded
+k=5 H=270 lags=8 deficits= 3 0 0 2 0: nodes=2257940 deepest=95 excluded
+k=5 H=270 lags=8 deficits= 3 0 0 1 1: nodes=3639684 deepest=101 excluded
+k=5 H=270 lags=8 deficits= 3 0 0 0 2: nodes=1229045 deepest=83 excluded
+k=5 H=270 lags=8 deficits= 2 3 0 0 0: nodes=9395079 deepest=94 excluded
+k=5 H=270 lags=8 deficits= 2 2 1 0 0: nodes=17546451 deepest=102 excluded
+k=5 H=270 lags=8 deficits= 2 2 0 1 0: nodes=17632348 deepest=104 excluded
+k=5 H=270 lags=8 deficits= 2 2 0 0 1: nodes=12653369 deepest=94 excluded
+k=5 H=270 lags=8 deficits= 2 1 2 0 0: nodes=7736334 deepest=101 excluded
+k=5 H=270 lags=8 deficits= 2 1 1 1 0: nodes=14883165 deepest=109 excluded
+k=5 H=270 lags=8 deficits= 2 1 1 0 1: nodes=10959684 deepest=102 excluded
+k=5 H=270 lags=8 deficits= 2 1 0 2 0: nodes=6870223 deepest=103 excluded
+k=5 H=270 lags=8 deficits= 2 1 0 1 1: nodes=10572220 deepest=103 excluded
+k=5 H=270 lags=8 deficits= 2 1 0 0 2: nodes=3776534 deepest=85 excluded
+k=5 H=270 lags=8 deficits= 2 0 3 0 0: nodes=758694 deepest=85 excluded
+k=5 H=270 lags=8 deficits= 2 0 2 1 0: nodes=2352320 deepest=95 excluded
+k=5 H=270 lags=8 deficits= 2 0 2 0 1: nodes=1767841 deepest=95 excluded
+k=5 H=270 lags=8 deficits= 2 0 1 2 0: nodes=2107590 deepest=95 excluded
+k=5 H=270 lags=8 deficits= 2 0 1 1 1: nodes=3396963 deepest=95 excluded
+k=5 H=270 lags=8 deficits= 2 0 1 0 2: nodes=1264628 deepest=95 excluded
+k=5 H=270 lags=8 deficits= 2 0 0 3 0: nodes=576613 deepest=95 excluded
+k=5 H=270 lags=8 deficits= 2 0 0 2 1: nodes=1495375 deepest=95 excluded
+k=5 H=270 lags=8 deficits= 2 0 0 1 2: nodes=1175587 deepest=95 excluded
+k=5 H=270 lags=8 deficits= 2 0 0 0 3: nodes=268042 deepest=83 excluded
+k=5 H=270 lags=8 deficits= 1 4 0 0 0: nodes=1068216 deepest=88 excluded
+k=5 H=270 lags=8 deficits= 1 3 1 0 0: nodes=3770342 deepest=101 excluded
+k=5 H=270 lags=8 deficits= 1 3 0 1 0: nodes=4333918 deepest=104 excluded
+k=5 H=270 lags=8 deficits= 1 3 0 0 1: nodes=3102345 deepest=92 excluded
+k=5 H=270 lags=8 deficits= 1 2 2 0 0: nodes=3386741 deepest=101 excluded
+k=5 H=270 lags=8 deficits= 1 2 1 1 0: nodes=7471927 deepest=110 excluded
+k=5 H=270 lags=8 deficits= 1 2 1 0 1: nodes=5597583 deepest=106 excluded
+k=5 H=270 lags=8 deficits= 1 2 0 2 0: nodes=4177496 deepest=104 excluded
+k=5 H=270 lags=8 deficits= 1 2 0 1 1: nodes=6438202 deepest=107 excluded
+k=5 H=270 lags=8 deficits= 1 2 0 0 2: nodes=2343077 deepest=88 excluded
+k=5 H=270 lags=8 deficits= 1 1 3 0 0: nodes=813176 deepest=100 excluded
+k=5 H=270 lags=8 deficits= 1 1 2 1 0: nodes=2591031 deepest=115 excluded
+k=5 H=270 lags=8 deficits= 1 1 2 0 1: nodes=2008710 deepest=118 excluded
+k=5 H=270 lags=8 deficits= 1 1 1 2 0: nodes=2816957 deepest=110 excluded
+k=5 H=270 lags=8 deficits= 1 1 1 1 1: nodes=4509609 deepest=119 excluded
+k=5 H=270 lags=8 deficits= 1 1 1 0 2: nodes=1762780 deepest=100 excluded
+k=5 H=270 lags=8 deficits= 1 1 0 3 0: nodes=1013821 deepest=101 excluded
+k=5 H=270 lags=8 deficits= 1 1 0 2 1: nodes=2475440 deepest=101 excluded
+k=5 H=270 lags=8 deficits= 1 1 0 1 2: nodes=1946571 deepest=101 excluded
+k=5 H=270 lags=8 deficits= 1 1 0 0 3: nodes=477606 deepest=83 excluded
+k=5 H=270 lags=8 deficits= 1 0 4 0 0: nodes=45646 deepest=85 excluded
+k=5 H=270 lags=8 deficits= 1 0 3 1 0: nodes=164609 deepest=91 excluded
+k=5 H=270 lags=8 deficits= 1 0 3 0 1: nodes=153982 deepest=92 excluded
+k=5 H=270 lags=8 deficits= 1 0 2 2 0: nodes=254521 deepest=92 excluded
+k=5 H=270 lags=8 deficits= 1 0 2 1 1: nodes=479943 deepest=99 excluded
+k=5 H=270 lags=8 deficits= 1 0 2 0 2: nodes=216525 deepest=92 excluded
+k=5 H=270 lags=8 deficits= 1 0 1 3 0: nodes=180692 deepest=93 excluded
+k=5 H=270 lags=8 deficits= 1 0 1 2 1: nodes=499370 deepest=92 excluded
+k=5 H=270 lags=8 deficits= 1 0 1 1 2: nodes=455092 deepest=92 excluded
+k=5 H=270 lags=8 deficits= 1 0 1 0 3: nodes=125877 deepest=83 excluded
+k=5 H=270 lags=8 deficits= 1 0 0 4 0: nodes=44883 deepest=83 excluded
+k=5 H=270 lags=8 deficits= 1 0 0 3 1: nodes=162326 deepest=83 excluded
+k=5 H=270 lags=8 deficits= 1 0 0 2 2: nodes=217907 deepest=83 excluded
+k=5 H=270 lags=8 deficits= 1 0 0 1 3: nodes=123158 deepest=83 excluded
+k=5 H=270 lags=8 deficits= 1 0 0 0 4: nodes=24160 deepest=82 excluded
+k=5 H=270 lags=8 deficits= 0 5 0 0 0: nodes=1632 deepest=51 excluded
+k=5 H=270 lags=8 deficits= 0 4 1 0 0: nodes=6109 deepest=42 excluded
+k=5 H=270 lags=8 deficits= 0 4 0 1 0: nodes=9565 deepest=53 excluded
+k=5 H=270 lags=8 deficits= 0 4 0 0 1: nodes=4933 deepest=43 excluded
+k=5 H=270 lags=8 deficits= 0 3 2 0 0: nodes=6795 deepest=38 excluded
+k=5 H=270 lags=8 deficits= 0 3 1 1 0: nodes=20289 deepest=49 excluded
+k=5 H=270 lags=8 deficits= 0 3 1 0 1: nodes=13946 deepest=42 excluded
+k=5 H=270 lags=8 deficits= 0 3 0 2 0: nodes=17297 deepest=51 excluded
+k=5 H=270 lags=8 deficits= 0 3 0 1 1: nodes=20500 deepest=51 excluded
+k=5 H=270 lags=8 deficits= 0 3 0 0 2: nodes=5321 deepest=43 excluded
+k=5 H=270 lags=8 deficits= 0 2 3 0 0: nodes=2560 deepest=35 excluded
+k=5 H=270 lags=8 deficits= 0 2 2 1 0: nodes=10757 deepest=38 excluded
+k=5 H=270 lags=8 deficits= 0 2 2 0 1: nodes=7632 deepest=37 excluded
+k=5 H=270 lags=8 deficits= 0 2 1 2 0: nodes=18862 deepest=39 excluded
+k=5 H=270 lags=8 deficits= 0 2 1 1 1: nodes=27442 deepest=39 excluded
+k=5 H=270 lags=8 deficits= 0 2 1 0 2: nodes=10197 deepest=40 excluded
+k=5 H=270 lags=8 deficits= 0 2 0 3 0: nodes=9904 deepest=49 excluded
+k=5 H=270 lags=8 deficits= 0 2 0 2 1: nodes=17488 deepest=42 excluded
+k=5 H=270 lags=8 deficits= 0 2 0 1 2: nodes=10561 deepest=39 excluded
+k=5 H=270 lags=8 deficits= 0 2 0 0 3: nodes=2193 deepest=38 excluded
+k=5 H=270 lags=8 deficits= 0 1 4 0 0: nodes=494 deepest=32 excluded
+k=5 H=270 lags=8 deficits= 0 1 3 1 0: nodes=1382 deepest=32 excluded
+k=5 H=270 lags=8 deficits= 0 1 3 0 1: nodes=975 deepest=35 excluded
+k=5 H=270 lags=8 deficits= 0 1 2 2 0: nodes=2657 deepest=34 excluded
+k=5 H=270 lags=8 deficits= 0 1 2 1 1: nodes=3768 deepest=35 excluded
+k=5 H=270 lags=8 deficits= 0 1 2 0 2: nodes=1410 deepest=36 excluded
+k=5 H=270 lags=8 deficits= 0 1 1 3 0: nodes=3144 deepest=35 excluded
+k=5 H=270 lags=8 deficits= 0 1 1 2 1: nodes=7146 deepest=36 excluded
+k=5 H=270 lags=8 deficits= 0 1 1 1 2: nodes=5582 deepest=38 excluded
+k=5 H=270 lags=8 deficits= 0 1 1 0 3: nodes=1471 deepest=39 excluded
+k=5 H=270 lags=8 deficits= 0 1 0 4 0: nodes=67 deepest=26 excluded
+k=5 H=270 lags=8 deficits= 0 1 0 3 1: nodes=82 deepest=26 excluded
+k=5 H=270 lags=8 deficits= 0 1 0 2 2: nodes=84 deepest=26 excluded
+k=5 H=270 lags=8 deficits= 0 1 0 1 3: nodes=79 deepest=26 excluded
+k=5 H=270 lags=8 deficits= 0 1 0 0 4: nodes=47 deepest=25 excluded
+k=5 H=270 lags=8 deficits= 0 0 5 0 0: nodes=15 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 4 1 0: nodes=16 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 4 0 1: nodes=15 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 3 2 0: nodes=16 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 3 1 1: nodes=16 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 3 0 2: nodes=15 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 2 3 0: nodes=16 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 2 2 1: nodes=16 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 2 1 2: nodes=16 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 2 0 3: nodes=15 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 1 4 0: nodes=16 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 1 3 1: nodes=16 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 1 2 2: nodes=16 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 1 1 3: nodes=16 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 1 0 4: nodes=15 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 0 5 0: nodes=14 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 0 4 1: nodes=14 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 0 3 2: nodes=14 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 0 2 3: nodes=14 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 0 1 4: nodes=14 deepest=11 excluded
+k=5 H=270 lags=8 deficits= 0 0 0 0 5: nodes=14 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 3 0 0 0 0 0: nodes=15985251 deepest=163 excluded
+k=6 H=410 lags=9 deficits= 2 1 0 0 0 0: nodes=42987781 deepest=173 excluded
+k=6 H=410 lags=9 deficits= 2 0 1 0 0 0: nodes=11225771 deepest=173 excluded
+k=6 H=410 lags=9 deficits= 2 0 0 1 0 0: nodes=9523745 deepest=195 excluded
+k=6 H=410 lags=9 deficits= 2 0 0 0 1 0: nodes=7752993 deepest=201 excluded
+k=6 H=410 lags=9 deficits= 2 0 0 0 0 1: nodes=5933027 deepest=163 excluded
+k=6 H=410 lags=9 deficits= 1 2 0 0 0 0: nodes=31574990 deepest=166 excluded
+k=6 H=410 lags=9 deficits= 1 1 1 0 0 0: nodes=16929884 deepest=201 excluded
+k=6 H=410 lags=9 deficits= 1 1 0 1 0 0: nodes=18151461 deepest=201 excluded
+k=6 H=410 lags=9 deficits= 1 1 0 0 1 0: nodes=18482324 deepest=203 excluded
+k=6 H=410 lags=9 deficits= 1 1 0 0 0 1: nodes=13573920 deepest=163 excluded
+k=6 H=410 lags=9 deficits= 1 0 2 0 0 0: nodes=2145286 deepest=167 excluded
+k=6 H=410 lags=9 deficits= 1 0 1 1 0 0: nodes=3175776 deepest=167 excluded
+k=6 H=410 lags=9 deficits= 1 0 1 0 1 0: nodes=4043408 deepest=173 excluded
+k=6 H=410 lags=9 deficits= 1 0 1 0 0 1: nodes=3077420 deepest=173 excluded
+k=6 H=410 lags=9 deficits= 1 0 0 2 0 0: nodes=1146087 deepest=163 excluded
+k=6 H=410 lags=9 deficits= 1 0 0 1 1 0: nodes=2475413 deepest=173 excluded
+k=6 H=410 lags=9 deficits= 1 0 0 1 0 1: nodes=1836605 deepest=163 excluded
+k=6 H=410 lags=9 deficits= 1 0 0 0 2 0: nodes=1305687 deepest=163 excluded
+k=6 H=410 lags=9 deficits= 1 0 0 0 1 1: nodes=2171250 deepest=163 excluded
+k=6 H=410 lags=9 deficits= 1 0 0 0 0 2: nodes=801757 deepest=163 excluded
+k=6 H=410 lags=9 deficits= 0 3 0 0 0 0: nodes=61582 deepest=58 excluded
+k=6 H=410 lags=9 deficits= 0 2 1 0 0 0: nodes=56771 deepest=52 excluded
+k=6 H=410 lags=9 deficits= 0 2 0 1 0 0: nodes=107480 deepest=56 excluded
+k=6 H=410 lags=9 deficits= 0 2 0 0 1 0: nodes=67780 deepest=55 excluded
+k=6 H=410 lags=9 deficits= 0 2 0 0 0 1: nodes=52930 deepest=52 excluded
+k=6 H=410 lags=9 deficits= 0 1 2 0 0 0: nodes=5267 deepest=42 excluded
+k=6 H=410 lags=9 deficits= 0 1 1 1 0 0: nodes=21576 deepest=45 excluded
+k=6 H=410 lags=9 deficits= 0 1 1 0 1 0: nodes=18050 deepest=45 excluded
+k=6 H=410 lags=9 deficits= 0 1 1 0 0 1: nodes=12192 deepest=42 excluded
+k=6 H=410 lags=9 deficits= 0 1 0 2 0 0: nodes=146 deepest=32 excluded
+k=6 H=410 lags=9 deficits= 0 1 0 1 1 0: nodes=212 deepest=32 excluded
+k=6 H=410 lags=9 deficits= 0 1 0 1 0 1: nodes=172 deepest=32 excluded
+k=6 H=410 lags=9 deficits= 0 1 0 0 2 0: nodes=144 deepest=32 excluded
+k=6 H=410 lags=9 deficits= 0 1 0 0 1 1: nodes=169 deepest=32 excluded
+k=6 H=410 lags=9 deficits= 0 1 0 0 0 2: nodes=87 deepest=30 excluded
+k=6 H=410 lags=9 deficits= 0 0 3 0 0 0: nodes=15 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 2 1 0 0: nodes=16 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 2 0 1 0: nodes=15 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 2 0 0 1: nodes=15 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 1 2 0 0: nodes=16 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 1 1 1 0: nodes=16 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 1 1 0 1: nodes=16 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 1 0 2 0: nodes=15 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 1 0 1 1: nodes=15 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 1 0 0 2: nodes=15 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 0 3 0 0: nodes=14 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 0 2 1 0: nodes=14 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 0 2 0 1: nodes=14 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 0 1 2 0: nodes=14 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 0 1 1 1: nodes=14 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 0 1 0 2: nodes=14 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 0 0 3 0: nodes=14 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 0 0 2 1: nodes=14 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 0 0 1 2: nodes=14 deepest=11 excluded
+k=6 H=410 lags=9 deficits= 0 0 0 0 0 3: nodes=14 deepest=11 excluded
+k=7 H=690 lags=10 deficits= 1 0 0 0 0 0 0: nodes=6406099 deepest=319 excluded
+k=7 H=690 lags=10 deficits= 0 1 0 0 0 0 0: nodes=23 deepest=15 excluded
+k=7 H=690 lags=10 deficits= 0 0 1 0 0 0 0: nodes=15 deepest=11 excluded
+k=7 H=690 lags=10 deficits= 0 0 0 1 0 0 0: nodes=14 deepest=11 excluded
+k=7 H=690 lags=10 deficits= 0 0 0 0 1 0 0: nodes=14 deepest=11 excluded
+k=7 H=690 lags=10 deficits= 0 0 0 0 0 1 0: nodes=14 deepest=11 excluded
+k=7 H=690 lags=10 deficits= 0 0 0 0 0 0 1: nodes=14 deepest=11 excluded
