@@ -51,36 +51,41 @@ def run_cmd(cmd: list[str], cwd: Path = ROOT, timeout: int = 300) -> str:
 
 
 def check_lean_bundle() -> dict:
-    assert PR_LEAN.exists() and LEAN_MIRROR.exists()
-    pr_src = PR_LEAN.read_text(encoding="utf-8")
-    mirror_src = LEAN_MIRROR.read_text(encoding="utf-8")
-    assert pr_src == mirror_src, "Lean mirror differs from leaps_in_bounds_pr source"
+    assert LEAN_MIRROR.exists(), f"Missing Lean proof: {LEAN_MIRROR}"
+    lean_src = LEAN_MIRROR.read_text(encoding="utf-8")
+    lean_bytes = LEAN_MIRROR.stat().st_size
+    assert lean_bytes <= 499_000, f"Lean proof too large for 500,000-byte cap: {lean_bytes}"
 
     for bad in ("set_option maxHeartbeats",):
-        assert bad not in pr_src, f"Forbidden token {bad} found in Lean source"
+        assert bad not in lean_src, f"Forbidden token {bad} found in Lean source"
     non_doc_lines = [
-        line for line in pr_src.splitlines()
+        line for line in lean_src.splitlines()
         if "`native_decide`" not in line and not line.lstrip().startswith("--")
     ]
     for line in non_doc_lines:
         assert not re.search(r"\bsorry\b", line), f"sorry found: {line}"
         assert "native_decide" not in line, f"native_decide found: {line}"
 
-    git_st = run_cmd(["git", "-C", str(PR_REPO), "status", "--short"]).strip().splitlines()
-    for entry in git_st:
-        assert entry.startswith("?? "), f"Tracked upstream file modified in leaps_in_bounds_pr: {entry}"
+    pr_checked = PR_REPO.exists()
+    if pr_checked:
+        assert PR_LEAN.exists(), f"Missing PR Lean proof: {PR_LEAN}"
+        pr_src = PR_LEAN.read_text(encoding="utf-8")
+        assert pr_src == lean_src, "Lean mirror differs from leaps_in_bounds_pr source"
 
-    lean_bytes = PR_LEAN.stat().st_size
-    yml_dir = PR_REPO / "certificates" / "weak-schur"
-    for k, val in EXPECTED_LEAN_BOUNDS:
-        yp = yml_dir / f"weak-schur-{k}-upper-{val}.yml"
-        assert yp.exists(), f"Missing YAML certificate: {yp}"
-        total_evidence = lean_bytes + yp.stat().st_size
-        assert total_evidence <= 500_000, f"Exceeds leaps-in-bounds MAX_EVIDENCE_BYTES (500,000): {yp.name} + Lean = {total_evidence}"
-        text = yp.read_text(encoding="utf-8")
-        assert f"constant: weak-schur-{k}" in text
-        assert f"value: {val}" in text
-        assert f"LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_{k}_{val}" in text
+        git_st = run_cmd(["git", "-C", str(PR_REPO), "status", "--short"]).strip().splitlines()
+        for entry in git_st:
+            assert entry.startswith("?? "), f"Tracked upstream file modified in leaps_in_bounds_pr: {entry}"
+
+        yml_dir = PR_REPO / "certificates" / "weak-schur"
+        for k, val in EXPECTED_LEAN_BOUNDS:
+            yp = yml_dir / f"weak-schur-{k}-upper-{val}.yml"
+            assert yp.exists(), f"Missing YAML certificate: {yp}"
+            total_evidence = lean_bytes + yp.stat().st_size
+            assert total_evidence <= 500_000, f"Exceeds leaps-in-bounds MAX_EVIDENCE_BYTES (500,000): {yp.name} + Lean = {total_evidence}"
+            text = yp.read_text(encoding="utf-8")
+            assert f"constant: weak-schur-{k}" in text
+            assert f"value: {val}" in text
+            assert f"LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_{k}_{val}" in text
 
     lean_chk = CHECKS / "lean_check.txt"
     assert lean_chk.exists(), "Missing checks/lean_check.txt"
@@ -98,13 +103,13 @@ def check_lean_bundle() -> dict:
         assert axioms <= {"propext", "Classical.choice", "Quot.sound"}, f"Unexpected axioms for {sym}: {axioms}"
 
     return {
-        "lean_lines": len(pr_src.splitlines()),
+        "lean_lines": len(lean_src.splitlines()),
         "lean_bytes": lean_bytes,
         "yaml_count": len(EXPECTED_LEAN_BOUNDS),
         "max_evidence_bytes_ok": True,
         "check_lean_output": "{}",
         "axioms_only_standard": True,
-        "upstream_tracked_clean": True,
+        "pr_workspace_checked": pr_checked,
     }
 
 

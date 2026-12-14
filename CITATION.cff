@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or verification scripts, please cite this work."
+title: "Strict upper bounds for weak Schur numbers and optimal two-color shifted templates"
+type: software
+authors:
+  - family-names: Li
+    given-names: Zining
+    affiliation: "Independent Researcher"
+version: "1.0.1"
+date-released: "2026-12-14"
+license: MIT
+repository-code: "https://github.com/kingsgold/weak-schur-upper-bounds"
+keywords:
+  - Schur numbers
+  - weak Schur numbers
+  - Ramsey theory
+  - Lean 4
+  - formal verification
+  - shifted templates

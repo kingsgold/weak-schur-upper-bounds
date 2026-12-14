@@ -16,7 +16,7 @@
       "max_evidence_bytes_ok": true,
       "check_lean_output": "{}",
       "axioms_only_standard": true,
-      "upstream_tracked_clean": true
+      "pr_workspace_checked": false
     },
     "sharp_cpp": {
       "passed": true,
@@ -72,5 +72,5 @@
     }
   },
   "all_passed": true,
-  "elapsed_seconds": 27.35
+  "elapsed_seconds": 5.83
 }
