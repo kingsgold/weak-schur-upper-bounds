@@ -1,6 +1,6 @@
 """Independent breadth-first expansion, then serialize in depth-first order."""
 from concurrent.futures import ProcessPoolExecutor
-from collections import Counter
+import os
 from replay import reject,capacity
 from inspect_tree import require
 
@@ -14,7 +14,7 @@ def grow(k,D,H,prefix):
     children={}
     outcome={}
     peak=0
-    with ProcessPoolExecutor(max_workers=8) as pool:
+    with ProcessPoolExecutor(max_workers=int(os.environ['JOBS'])) as pool:
         for n in range(H):
             if not active:
                 break

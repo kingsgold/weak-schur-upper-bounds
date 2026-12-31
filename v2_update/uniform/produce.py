@@ -1,4 +1,4 @@
-"""Produce C++ DFS trees in the round directory, replacing only complete traces."""
+"""Produce C++ DFS trees in the scratch directory, replacing only complete traces."""
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import os, subprocess, json
@@ -21,7 +21,7 @@ def run():
     from plan import PLANS
     import re
     pending=Path('runs/trace.pending')
-    with ThreadPoolExecutor(min(16,len(os.sched_getaffinity(0)))) as pool, pending.open('w') as f:
+    with ThreadPoolExecutor(int(os.environ['JOBS'])) as pool, pending.open('w') as f:
         todo=[]
         for k,d,cap,omit,split in PLANS:
             for a in range(d+1):

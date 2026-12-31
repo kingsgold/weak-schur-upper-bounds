@@ -51,4 +51,8 @@ theorem pair_repair {v p u u' cost cost' : Nat}
     (active : cost + p + u = v) (valid : v ≤ cost' + p + u')
     (reduced : cost' < cost) : u < u' := by omega
 
+#print axioms WS62.old_at_center
+#print axioms WS62.center_left_unique
+#print axioms WS62.repair
+#print axioms WS62.pair_repair
 end WS62

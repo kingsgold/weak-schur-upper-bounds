@@ -84,4 +84,7 @@ theorem deficit_identity {c : Nat → Nat} {k N D : Nat}
   rw [List.length_range', List.length_range] at t
   omega
 
+#print axioms WS62.color_capacity
+#print axioms WS62.debit_sum
+#print axioms WS62.deficit_identity
 end WS62

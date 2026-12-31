@@ -1,0 +1,20 @@
+{
+  "title": "Upper bounds for weak Schur numbers by counting translated patterns",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Li, Zining",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "A weak Schur coloring forbids a monochromatic sum x+y=z only when x<y. Write B(0)=2 and B(j)=j B(j-1)+2 for j >= 1. For k >= 5 we obtain WS(k) <= k B(k-1)-6, with the stronger bound WS(5) <= 643. If the first four colors are ABCC, with A,B,C distinct, the length is at most k B(k-1)-8. The last bound requires the prefix condition. We count occurrences of a pattern after moving its marks relative to a short initial segment. Occurrences lost at the far end must fit in a common terminal segment. Lean checks local counting lemmas. The bounds also use a written reduction and finite searches repeated in C++ and Python. This work leaves the exact values of WS(k) open for k >= 5.",
+  "keywords": [
+    "weak Schur numbers",
+    "sum-free sets",
+    "Ramsey theory",
+    "computer-assisted proof"
+  ],
+  "license": "mit-license",
+  "access_right": "open",
+  "notes": "MIT license for code; CC BY 4.0 for documentation and paper."
+}

@@ -1,4 +1,4 @@
-// r61. Rebuild all patterns from the coloured prefix. Coordinates 1..2H
+// Rebuild all patterns from the coloured prefix. Coordinates 1..2H
 // are in the head. Coordinates BASE+i refer to N-i, including offset zero.
 #include <algorithm>
 #include <array>
@@ -118,7 +118,6 @@ struct Pack {
     }
     int refresh(){
         if(!t)return 0;
-        if(t+r>endlen)return cap=t;
         mask=conflict=0;
         for(int i=0;i<t;i++){
             if((dom[BASE+i]&bit(a)) && (b<0||(dom[BASE+i+r]&bit(b))))mask|=1u<<i;
@@ -129,7 +128,7 @@ struct Pack {
         return cap;
     }
     bool force(int slack){
-        if(!t||t+r>endlen||slack!=0)return true;
+        if(!t||slack!=0)return true;
         for(unsigned m=allbest;m;m&=m-1){
             int i=__builtin_ctz(m);
             if(!restrictTo(BASE+i,bit(a)) || (b>=0&&!restrictTo(BASE+i+r,bit(b))))return false;
@@ -207,7 +206,7 @@ int expandCell(Pat p,const Hits& hits,int len){
         }
         cut(u,lo,base);
     }
-    if(p.n==2)for(int t=1;t+top<=len;t++)if(w[t]==p.c[0]&&w[t+top]==p.c[1]){
+    if(p.n==2)for(int t=1;t+top<=min(endlen,len);t++)if(w[t]==p.c[0]&&w[t+top]==p.c[1]){
         int lo=countRules(),cost=0;
         if(t<=top||w[t-top]!=p.c[1])cost++;else rules.push_back({Pat{}.add(0,p.c[0]),-2*t,0});
         rules.push_back({Pat{}.add(0,p.c[1]).add(t,p.c[0]),-2*(t+top),0});
@@ -253,7 +252,7 @@ void build(int len,int used){
     for(int r=1;r<=min(R,len);r++){
         int a=w[r];count[a]++;
         for(int out=0;out<2;out++){
-
+            if(out && r>endlen)continue;
             int lo=int(pairs_.size());
             for(int b=0;b<used;b++)if(a!=b)addPair(out?b:a,out?a:b,r,len);
             groups.push_back({a,r,out?0:count[a],lo,int(pairs_.size()),0,
@@ -265,7 +264,7 @@ void build(int len,int used){
 bool fits(const int *lower,int total){
     int amount[K]={},due[K][L]={},order[L]={},n=0,slots=0;
     unsigned ban[K]={},freeAt[K]={};
-    for(const Group &g:groups)if(!g.boundary&&g.lag<=endlen){
+    for(const Group &g:groups)if(!g.boundary){
         int a=g.owner;
         int rem=a<2?0:D-total;
         int required=g.loss+g.tail.cap-lower[a]-rem;
@@ -298,7 +297,6 @@ bool fits(const int *lower,int total){
     return go(go,0,0,0,0);
 }
 
-#include "deadline.hpp"
 bool test(int len,int used){
     queue1.clear();
     fill(dom,dom+W,bit(k)-1);
@@ -335,7 +333,6 @@ bool test(int len,int used){
         }
         if(!weak())return false;
         if(!changed){
-            if(!deadlines(lower,total,len))return false;
             if(!fits(lower,total))return false;
             return possible();
         }

@@ -1,6 +1,5 @@
 #include <algorithm>
 #include <array>
-#include <bit>
 #include <cassert>
 #include <cstdint>
 #include <cstdio>
@@ -20,9 +19,9 @@ int alpha_cache[1<<L];
 inline Bits bit(int p){return Bits(1)<<p;}
 inline int first(Bits b){return uint64_t(b)?__builtin_ctzll(b):64+__builtin_ctzll(uint64_t(b>>64));}
 inline int cnt(Bits b){return __builtin_popcountll(b)+__builtin_popcountll(b>>64);}
-int alpha(int forbid,int len){
+int alpha(unsigned forbid,int len){
  if(len>L)return len;
- int key=(forbid&((1<<len)-2))|(1<<len);
+ unsigned key=(forbid&((1u<<len)-2))|(1u<<len);
  if(len<2)return len;
  int &v=alpha_cache[key>>1]; if(v)return v;
  auto rec=[&](auto &self,int mask)->int{
@@ -104,7 +103,7 @@ int reject(){
   for(int side=0;side<2;side++){
    Row &R=rows[nr++]; R.r=r;R.c=c;R.side=side;
    int m=1+(!ok(2*r,c));
-   int e=side?alpha(int(pos[c]),r):cnt(pos[c]&(bit(r+1)-1));
+   int e=side?alpha(unsigned(pos[c]),r):cnt(pos[c]&(bit(r+1)-1));
    R.base=m-(side?0:e);
    fill(R.p,R.p+q,0);
    fill(R.v,R.v+n-r+1,0);
@@ -118,7 +117,7 @@ int reject(){
      int t=first(h);
      int w=cut(P,2,around(x,t)&around(y,r+t),used,r,-t,t);
      R.v[t]=w;
-     p=max(p,w-alpha(int(pos[x]|pos[y]),t));
+     p=max(p,w-alpha(unsigned(pos[x]|pos[y]),t));
     }
     R.p[b]=p;R.base+=p;
    }
@@ -133,7 +132,7 @@ int reject(){
     step+=w-f[b];f[b]=w;
     int s=side?r+t:t;
     charge[c][s]=max(charge[c][s],step);
-    d=max(d,step-alpha(int(pos[c]),s));
+    d=max(d,step-alpha(unsigned(pos[c]),s));
    }
    if(d>low[c]){
     total+=d-low[c];low[c]=d;
@@ -177,6 +176,7 @@ bool dfs(){
  return true;
 }
 int main(int argc,char**argv){
+ if(argc<5 || argc>7)return 1;
  k=atoi(argv[1]);D=atoi(argv[2]);H=atoi(argv[3]);lim=atoi(argv[4]);
  if(argc>6)prefix=argv[6];
  assert(k>=2 && k<=K && H>=1 && H<=M && D>=0);

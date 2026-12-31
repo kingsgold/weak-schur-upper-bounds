@@ -1,4 +1,4 @@
-"""Produce C++ DFS trees in the round directory, replacing only complete traces."""
+"""Produce C++ DFS trees in the scratch directory, replacing only complete traces."""
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import os, subprocess, json
@@ -26,7 +26,7 @@ def run():
                     extra = d-a-b if k==8 and (a,b) in {(3,0),(3,1),(4,0)} else 0
                     for reserved in combinations_with_replacement(range(2,k),extra):
                         cases.append((k,d,60,16,cap,a,b,*reserved))
-    with ThreadPoolExecutor(min(12,len(os.sched_getaffinity(0)))) as pool:
+    with ThreadPoolExecutor(int(os.environ['JOBS'])) as pool:
         pending=Path('runs/trace.pending')
         with pending.open('w') as f:
             for row in pool.map(run_case,cases):

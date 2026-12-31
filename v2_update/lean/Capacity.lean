@@ -136,4 +136,10 @@ decreasing_by
   have : F.length > 0 := List.length_pos_of_mem hi
   omega
 
+#print axioms WS62.old_eq
+#print axioms WS62.unique_old
+#print axioms WS62.part_split
+#print axioms WS62.count_groups
+#print axioms WS62.extend
+#print axioms WS62.capacity
 end WS62

@@ -1,0 +1,575 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zining Li},
+  pdftitle={Upper bounds for weak Schur numbers by counting translated patterns}}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\WS}{\operatorname{WS}}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\pat}{\mathcal P}
+\newcommand{\hits}{\mathcal S}
+\newcommand{\abcc}{\textnormal{\texttt{ABCC}}}
+\title{Upper bounds for weak Schur numbers by counting translated patterns}
+\author{Zining Li\\[2pt]\normalsize Independent Researcher}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A weak Schur coloring forbids a monochromatic sum $x+y=z$ only when
+$x<y$. Write $B(0)=2$ and $B(j)=jB(j-1)+2$ for $j\ge1$.
+For $k\ge5$ we obtain $\WS(k)\le kB(k-1)-6$, with the stronger
+bound $\WS(5)\le643$. If the first four colors are $\abcc$, with
+$A,B,C$ distinct, the length is at most $kB(k-1)-8$. The last bound
+requires the prefix condition. We count occurrences of a pattern after
+moving its marks relative to a short initial segment. Occurrences lost
+at the far end must fit in a common terminal segment. Lean checks local
+counting lemmas. The bounds also use a written reduction and finite
+searches repeated in C++ and Python. This work leaves the exact values of
+$\WS(k)$ open for $k\ge5$.
+\end{abstract}
+
+\section{Bounds and evidence}
+
+Let $c$ map $[1,N]=\{1,\ldots,N\}$ into a palette of $k$ colors.
+A color may be unused. We require
+\[
+  c(x)=c(y)=c(x+y),\quad x,y\ge1,\quad x+y\le N
+       \quad\Longrightarrow\quad x=y .
+\]
+Write $\WS(k)$ for the largest possible $N$. Let $L(k)$ denote the
+largest length under the additional restriction that $c(1),c(2),c(3)$
+are pairwise distinct and $c(4)=c(3)$. We call this prefix $\abcc$,
+regardless of the names of the colors.
+
+\begin{theorem}\label{thm:main}
+For every $k\ge5$,
+\[
+  \WS(k)\le kB(k-1)-6=B(k)-8,\qquad
+  L(k)\le kB(k-1)-8=B(k)-10 .
+\]
+In addition, $\WS(5)\le643$.
+\end{theorem}
+
+For $k=5$ the first inequality alone gives $644$. The separate
+five-color search saves one more unit. Table~\ref{tab:bounds} evaluates
+the inequalities; none of its entries asserts equality.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$k$ & $kB(k-1)$ & Upper bound on $\WS(k)$ & Upper bound on $L(k)$ \\
+\midrule
+5 & 650 & 643 & 642 \\
+6 & 3912 & 3906 & 3904 \\
+7 & 27398 & 27392 & 27390 \\
+8 & 219200 & 219194 & 219192 \\
+9 & 1972818 & 1972812 & 1972810 \\
+\bottomrule
+\end{tabular}
+\caption{The last column applies only to the prefix $\abcc$.}
+\label{tab:bounds}
+\end{table}
+
+Constructions of weak partitions give lower bounds; see
+Rowley~\cite{rowley} and Ageron et al.~\cite{ageron}.
+For upper bounds we start with the one-exception descent of
+Masbatin~\cite{masbatin}. Its bound is $2\lfloor e\,k!\rfloor-2=kB(k-1)$:
+the recurrence gives $B(k)=2\sum_{j=0}^k k!/j!$, and the remaining
+tail of $e\,k!$ is at most $(k+2)/(k+1)^2<1$ for $k\ge1$.
+We ask what the descent forces when the total shortfall from this
+bound is small. Version 2.0.0 of the accompanying software
+reported the bounds~\cite{release}. This account supplies the reduction
+and a self-contained replay. We checked the cited records on December 31, 2026. We do not
+claim priority.
+
+\section{Patterns and deficits}
+
+A pattern $\pat$ consists of marks $(p,i)$ at distinct nonnegative
+integer offsets with distinct colors. The smallest offset is zero;
+write $m$ for the largest. Its hits are the integers
+\[
+ \hits(\pat)=\{y:m<y\le N,\ c(y-p)=i\text{ for each }(p,i)\in\pat\}.
+\]
+There are $f=k-|\pat|$ unmarked colors.
+
+\begin{lemma}\label{lem:cap}
+The number of hits is at most $B(f)$.
+\end{lemma}
+\begin{proof}
+If the hit set is nonempty, take its first element $x$ and group
+later hits $y$ by $c(y-x)$. For a marked color $i$ at $p$,
+the sum $(x-p)+(y-x)=y-p$ forces $y=2x-p$. If two different
+marks $(p,i),(q,j)$ gave such hits, the position $2x-p-q$ would
+have colors $j$ and $i$. Thus the marked colors account for at most
+one later hit in total. For each unmarked color $b$ the group is
+exactly the hit set after adding $(x,b)$. With $f=0$ there are at most
+two hits. Induction gives $2+fB(f-1)$ for $f>0$.
+\end{proof}
+
+Put $\Delta(\pat)=B(f)-|\hits(\pat)|$ and
+$d_i=B(k-1)-|c^{-1}(i)|$. The pattern with a single mark $(0,i)$
+shows $d_i\ge0$. At the proposed length $N=kB(k-1)-D$ we have
+\begin{equation}\label{eq:total}
+                  \sum_i d_i=D .
+\end{equation}
+We use $D=5,6,7$. For $k\ge5$, $B(k-1)\ge130>D$, so every
+color occurs and $N\ge643$. The last observation lets us reason
+about the first 160 positions and the last 80 without overlap.
+
+\subsection{Cuts on either side of a mark}
+
+We need cuts other than the first hit. Take a positive integer $s$
+different from every offset, with $c(|s-p|)=i$ for all $(p,i)$.
+If $s>m$ it is a hit. If $s<m$ it is an interior cut.
+Let $h$ count hits at positions at most $s$, so $h=0$ in the
+interior case. Group all remaining hits by $c(y-s)$.
+Write $E$ for the number assigned to marked colors.
+
+\begin{lemma}\label{lem:cut}
+For $\pat_b=\pat\cup\{(s,b)\}$ with $b$ unmarked,
+\begin{equation}\label{eq:cut}
+  \Delta(\pat)=2-h-E+\sum_b\Delta(\pat_b).
+\end{equation}
+A marked color at $p<s$ can occur only at $y=2s-p$.
+All such marks together account for at most one hit.
+A mark at $p>s$ can occur only at $y=2p-s$, and requires
+$c(2p-2s)=i$.
+\end{lemma}
+\begin{proof}
+For $p<s$ apply the weak condition to $(s-p)+(y-s)=y-p$.
+The common position $2s-p-q$ excludes two different left marks,
+as in Lemma~\ref{lem:cap}. For $p>s$ apply it to
+$(p-s)+(y-p)=y-s$. The last color test reads the group label
+$c(y-s)$ at the resulting coordinate. Unmarked groups are exactly
+the hit sets of the $\pat_b$. Counting the $h$ discarded hits,
+the $E$ exceptions and those groups proves~\eqref{eq:cut}, also
+when $f=0$ and the sum is empty.
+\end{proof}
+
+A short prefix need not reveal any hits of $\pat_b$ for that pattern
+to admit an interior cut. For example, if $x<s$ are hits of $\pat$
+and $b=c(s-x)$ is unmarked, $x$ is an interior cut of $\pat_b$.
+We use such cuts recursively. At an ordinary cut the prefix must
+contain every position up to $s$, so the subtraction of $h$ is exact.
+
+The term $2-h-E$ can be negative. On $[1,80]$ set
+\[
+ A=\{30,42,50,60\},\quad B=\{6,12,14,24\},\quad C=\{2,10,20\}
+\]
+and give each remaining position its own color. Checking sums within
+each displayed set verifies the weak condition. For marks
+$(0,A),(36,B),(40,C)$ and $s=30$, the left exception is $60$ and
+the right exceptions are $42,50$. The constant is $-1$.
+Recoloring $12$ with a fresh color preserves the hit at $42$ but
+changes its group. The verifier tests both words. It rejects the
+rule that rounds a negative constant up to zero before adding
+the child deficits.
+
+\section{Two orientations and a moving boundary}
+
+Fix $r$ in the known prefix, write $a=c(r)$ and abbreviate the pattern
+$\{(0,x),(r,y)\}$ by $P(x,y;r)$. Set
+\[
+ H_a(r)=|\{j\le r:j\ge1,\ c(j)=a\}|,\qquad
+ T_a(t)=|\{0\le u<t:c(N-u)=a\}| .
+\]
+For each $b\ne a$ choose $P_b=P(a,b;r)$ in an incoming row
+and $P_b=P(b,a;r)$ in an outgoing row. Use $e=H_a(r)$ for
+the former, $e=T_a(r)$ for the latter. Put $\mu=\ind{c(2r)\ne a}$.
+
+\begin{lemma}\label{lem:row}
+In either orientation,
+\begin{equation}\label{eq:row}
+             1+\mu+\sum_{b\ne a}\Delta(P_b)=d_a+e .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Count pairs of positions at distance $r$ with the later position
+colored $a$ in the incoming case, the earlier one in the outgoing
+case. There are $|c^{-1}(a)|-e$ pairs. If both positions have color
+$a$, the earlier one must be $r$, so these pairs contribute $1-\mu$.
+Group the rest by the other color and use
+$B(k-1)=2+(k-1)B(k-2)$.
+\end{proof}
+
+Suppose $P_b=P(x,y;r)$ and the prefix gives $c(t)=x,\ c(t+r)=y$
+for some $t>0$. Translate every hit $z$ to $z+t$ and discard those
+beyond $N$. Their number is
+\begin{equation}\label{eq:pair}
+ U_b(t)=|\{0\le u<t:c(N-u)=x,\ c(N-u-r)=y\}| .
+\end{equation}
+For retained hits group by $c(z+t)$. An old color $x$ forces
+$z=t$ by $t+z=z+t$; this needs $t>r$, $c(t-r)=y$ and $c(2t)=x$.
+An old color $y$ forces $z=t+2r$ by $(t+r)+(z-r)=z+t$;
+this needs $c(t+2r)=x$ and $c(2t+2r)=y$.
+If $E'$ is the number of these exceptions and
+$Q_j=\{(0,j),(t,x),(t+r,y)\}$ for unmarked $j$, then
+\begin{equation}\label{eq:shift}
+ \Delta(P_b)+U_b(t)=2-E'+\sum_j\Delta(Q_j).
+\end{equation}
+Indeed the new groups consist precisely of the hits of $Q_j$.
+This is the cut at zero after translation. The discarded pairs
+now share a single terminal segment with all the other rows.
+
+\subsection{Combining deadlines}
+
+For a fixed row, let $p_b\ge0$ be any proved lower bound on
+$\Delta(P_b)$. We take the maximum over cuts, including
+$v_b(t)-U_b^*(t)$, where $v_b(t)$ bounds the right side
+of~\eqref{eq:shift} from below and $U_b^*(t)$ bounds $U_b(t)$
+from above. Unexamined children contribute zero. For any lower
+bound $\mu_0\le\mu$ define
+\[
+ F=1+\mu_0+\sum_b p_b,\qquad
+ G(s)=\sum_b\max\bigl(\{0\}\cup
+     \{v_b(t)-p_b:1\le t\le s,\ t\text{ tested}\}\bigr).
+\]
+
+\begin{lemma}\label{lem:due}
+For an incoming row $F+G(s)-H_a(r)\le d_a+T_a(s)$.
+For an outgoing row $F+G(s)\le d_a+T_a(r+s)$.
+\end{lemma}
+\begin{proof}
+Choose one maximizing cut for each positive increment. By
+\eqref{eq:shift}, its increment is at most
+$\Delta(P_b)-p_b+U_b(t)$. The starting offsets $u<s$ in
+\eqref{eq:pair} for different $b$ are disjoint: the color at one
+fixed end of the pair determines $b$. In an incoming row the
+other end gives an $a$ at $u$. In an outgoing row it gives an
+$a$ at $u+r$, disjoint from the positions counted in $T_a(r)$.
+Sum and apply~\eqref{eq:row}.
+\end{proof}
+
+If $d_a\le d^*$ and $e\le e^*$, the slack
+$\sigma=d^*+e^*-F$ must be nonnegative. Also
+$\Delta(P_b)\le p_b+\sigma$, so $U_b(t)\ge v_b(t)-p_b-\sigma$.
+This supplies a deadline for the partner color as well. For each
+color take the maximum of its demands with deadlines at most $s$.
+The sum over colors cannot exceed $s$. Different rows for one
+color do not give additive charges.
+
+\section{From inequalities to prefix tests}
+
+We explain the tests because a list of tree sizes alone cannot
+justify a cut. A prefix specifies positions $1$ through $n$. A test
+may ignore information. Its rejection must rule out every completion
+of the specified length.
+
+\subsection{Domains, exceptions and the last sixteen places}
+
+The unrestricted searches keep sets of possible colors on head
+positions $1$ through $120$ and terminal offsets $0$ through $15$.
+A known position starts with a singleton domain. If two entries of a
+triple $i,j,i+j$ with $i<j$ are fixed to the same color, delete that
+color at the third entry. Apply this rule also to a head difference
+and two terminal positions. No such difference can equal the smaller
+terminal position because the two regions are separated. Iterate
+forced assignments; an empty domain contradicts a completion.
+
+At a cut, retain a possible old exception only if the domains permit
+every required color. For left marks count at most one, even when
+several coordinates remain possible. Count the surviving right
+marks separately. For a translated cut use the two tests preceding
+\eqref{eq:shift}. Replacing the old count by an upper bound and child
+deficits by lower bounds gives a lower bound on the cut. Maximize over
+cuts and zero at each pattern. For two marks the unrestricted searches
+try the first five available ordinary hits, and for more marks the
+first one. They also try the interior cuts. They stop adding children
+at six marks. A missing cut or an omitted child cannot increase the
+lower bound.
+
+For a bound on $T_a(s)$ use only offsets that allow $a$. Two such
+offsets cannot both be used if their positive difference is forced to
+color $a$. The same argument for $U_b(t)$ forbids differences of either
+endpoint color. A difference $r$ between starts would place distinct
+colors at the same position, so it too can be forbidden. On a short
+window form the graph with these forbidden differences as edges.
+The size of a largest independent set bounds the count. One can find
+it by branching on a vertex, either removing it or taking it and
+removing its neighbors. A window outside the tracked segment can use
+its length as a bound.
+
+If the count must attain that upper bound, impose all placements
+common to the maximizing sets. More generally, when a row has zero
+slack, every nonnegative gap in its bound vanishes. This includes the
+gap at the double position $2r$, the gaps at individual patterns and,
+for a maximizing cut, all child gaps. Every old exception counted
+separately on the right must occur. If a left exception is required
+and has just one candidate, require the whole hit. For two candidates
+from marks $p,q$, the shared position $2s-p-q$ must have one of their
+two colors. These implications follow by subtracting the chosen lower
+bound from the exact identity. They do not require equality in a
+nonmaximizing cut.
+
+The search keeps an exact deficit for each of the first two colors.
+For other colors it keeps lower bounds, taking the maximum over
+rows for each color. If these sum with the fixed entries to more
+than $D$, reject. Otherwise an upper bound $d^*$ for one unfixed
+color is its lower bound plus the entire unspent budget. An exact
+entry cannot borrow that budget. Recompute after each round of
+changes to the domains. This procedure terminates since domains
+only shrink.
+
+The last test for a short window asks for simultaneous placements.
+A single-color demand specifies a color and a deadline. A pair demand
+specifies both endpoint colors, a lag and a deadline for the first
+offset. For the latter use the lower bound on $U_b(t)$ above.
+Given a deficit in one demand, try each still possible start that
+would increase the count. The alternative verifier tries sets of
+starts meeting the demand at once. Both allow a position to serve
+several demands when the colors agree. Positions not needed for
+any demand may stay empty. Any true terminal segment supplies a
+choice at each step, so failure of all choices rules it out.
+
+\subsection{The variant for the prefix ABCC}
+
+Here we leave the first two deficits unfixed. For each color $a$
+maintain a lower bound $\ell_a$ on $d_a$. From
+Lemma~\ref{lem:due} record bounds $J_a(s)$ on $d_a+T_a(s)$,
+taking the maximum over deadlines at most $s$. Subtracting an
+upper bound on $T_a(s)$ also improves $\ell_a$. Necessarily
+\begin{equation}\label{eq:aggregate}
+              \sum_a\max\{\ell_a,J_a(s)\}\le D+s ,
+\end{equation}
+since every terminal position has just one color.
+
+The joint test starts with the $\ell_a$ and an empty partial
+terminal assignment. Check \eqref{eq:aggregate} before branching. For a row let
+\[
+ C_b=\max\bigl(\{0\}\cup
+ \{v_b(t)-p_b-U_b(t):t+r\le\min(n,16),\ t\text{ tested}\}\bigr).
+\]
+For a complete coloring $\Delta(P_b)\ge p_b+C_b$, so
+\begin{equation}\label{eq:repair}
+                 F+\sum_b C_b\le d_a+e .
+\end{equation}
+For a partial assignment count only already placed occurrences in
+$T$ and $U$. A violated inequality at this stage need not rule out
+a coloring. Branch on the following repairs:
+\begin{enumerate}
+\item Increase the current deficit of $a$ by one, if the total
+budget permits it.
+\item If the right side counts a terminal interval, add one more
+$a$ there.
+\item For each positive $C_b$, choose a maximizing $t$ and try each
+pair in its range that is not yet complete.
+\end{enumerate}
+To justify the last rule, decreasing $C_b$ requires increasing $U_b(t)$
+at \emph{every} current maximizer. One chosen maximizer suffices to
+generate a necessary branch. For $J_a(s)\le d_a+T_a(s)$ only the
+first two repairs apply. If the current choices agree with a completion
+and the working deficits do not exceed the true ones, at least one
+repair preserves these properties. The test returns without pruning
+if all demands hold or if it exceeds 160 recursive visits. Only an
+exhausted repair tree can reject the prefix.
+
+This version tries up to three ordinary hits per pattern and all
+known interior cuts. It uses the head colors and the forbidden sums
+of distinct known positions to test candidate exceptions. Coordinates
+above 126 pass the color test without restriction. For short windows
+one may drop the extra forbidden difference $r$ in bounding
+$U_b(t)$; this only increases the upper bound. The test on
+\eqref{eq:repair} still requires compatible endpoints.
+
+\section{What a finite tree excludes}
+
+\subsection{Naming the colors}
+
+Read a prefix from left to right. The first color receives rank zero.
+Each later position may use a previous rank or the next unused rank.
+This rule chooses one representative per permutation of the palette.
+The width $W$ in the program bounds the number of available names;
+it does not replace $k$ in $B(k-1)$.
+
+For $k\le W$, inject the actual ranks into the available names.
+Extra names may receive deficit zero. They supply no positive
+pattern bounds on an actual path, because only colors already seen
+enter the row and child calculations. A requirement inferred from a
+singleton domain remains sound: the domain still contains the injected
+color of any genuine completion.
+
+For the unrestricted search at width 62 we can also take $k>62$.
+The horizon is 60. After a prefix of length $n$, maintain for each
+domain the following invariant: it contains the true rank if that
+color has appeared, and otherwise contains \emph{all} unused ranks.
+In particular, a singleton must name a seen color, since at least
+two unused ranks remain. A weak-sum deletion removes a seen color
+only. Positive requirements come from seen marks, their group
+labels or the rows of seen colors. If a requirement restricts a
+position to a set of seen colors, its actual color is one of those
+colors by the counting arguments above. Thus the invariant persists;
+at the next first occurrence one can separate a new rank. The
+placement tests likewise request only seen colors. All other deficits
+and unexamined child terms can be bounded below by zero. The
+recursion uses $B(f)-fB(f-1)=2$ when $f>0$, and the value $2$
+with no children when $f=0$. It never estimates an actual capacity
+using the storage width.
+
+The conditioned search does not infer singletons from a finite
+domain of unused ranks. It computes costs only for already named
+colors. For this search $W=11$ suffices if no live prefix has eleven
+colors: the first attempt to introduce a twelfth would require such
+a prefix. We check this condition on the reconstructed trees, including
+the levels immediately preceding rejection.
+
+\subsection{Allocating the shortfall}
+
+By \eqref{eq:total} there are $(D+1)(D+2)/2$ ordered pairs of
+nonnegative initial deficits
+$(d_A,d_B)$ with sum at most $D$. Colors $A,B$ here are the first
+two \emph{different} colors encountered; they need not be the colors
+at 1 and 2. In selected cases distribute the remaining one or two
+units before searching. The assigned ranks form a nondecreasing
+list, allowing repetition, starting at rank two. Each reserved unit
+counts against the total even before that rank appears.
+
+At width 8 the cases $(3,0),(3,1),(4,0)$ divide into $21,6,6$
+trees respectively. At width 62 split these same cases and also
+$(1,3),(2,2)$. Ranks beyond the horizon can carry units but cannot
+be observed. For an unassigned suffix of the list, first reserve
+those units at rank 61. Let $p$ be one plus the highest zero-based
+rank tried in that tree, including immediately rejected attempts.
+Any replacement of those reservations by ranks at least $p$ gives
+the same traversal. Until the first trial of a replaced rank, all
+visible entries and the total invisible cost coincide. Such a first
+trial would therefore occur in the original tree as well, contrary
+to the definition of $p$. For smaller ranks branch on the first
+remaining rank and repeat. The verifier separately enumerates all
+allocations on ranks 2 through 59 and a representative 60 for later
+ranks. Each allocation must match exactly one tree, with its observed
+peak checked by the second traversal.
+
+\subsection{Search parameters and results}
+
+For each root visit every permitted next rank in increasing order. The unrestricted
+programs first propagate domains and branch on the resulting next
+domain. The conditioned programs enforce the four fixed choices
+and remove colors forbidden by an earlier distinct sum. Test each
+trial with the corresponding rules above. A surviving prefix at
+the horizon or an interrupted traversal prevents exclusion.
+
+The finite-width unrestricted suite uses incoming lags through
+the known prefix, outgoing lags up to 16 and translations with
+$t+r\le\min(n,16)$. The uniform suite uses both orientations
+and $t+r\le n$ throughout the prefix, applying the combined
+deadlines of Lemma~\ref{lem:due}. In both suites the explicit
+terminal window has length 16. The programs check single-color
+outgoing deadlines there, and combine short requests whose start
+ranges have length at most 14 and whose endpoints fit in the window.
+In the conditioned suite both orientations run through $n\le80$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrrrr}
+\toprule
+Prefix & $W$ & $D$ & Horizon & Trees & Nodes & Attempts & Depth \\
+\midrule
+Any & 5 & 6 & 60 & 28 & 66347 & 201381 & 55 \\
+Any & 8 & 5 & 60 & 51 & 45455 & 181455 & 55 \\
+Any & 62 & 5 & 60 & 139 & 115008 & 636149 & 55 \\
+$\abcc$ & 11 & 6 & 80 & 1 & 212 & 1030 & 69 \\
+$\abcc$ & 11 & 7 & 80 & 1 & 2309 & 11954 & 79 \\
+\bottomrule
+\end{tabular}
+\caption{Complete traversals, counted once per implementation.
+Nodes include empty roots; depth counts positions in the longest
+live prefix. Attempts also include immediately rejected children.}
+\label{tab:trees}
+\end{table}
+
+For the first three rows of Table~\ref{tab:trees}, both implementations
+generate the ordered list of attempted prefixes from empty roots.
+The C++ implementation uses arrays of translated marks. The Python
+implementation keeps the original coordinates, allowing negative
+offsets. They compare every path and the counts, including the
+highest rank attempted. The peak numbers of names tried were 5,
+8 and 27. No surviving prefix reached the horizon.
+
+For the last two rows the C++ depth-first traversal and Python
+breadth-first expansion produce the same sequence of edge labels
+after serialization in preorder. Each label records survival or
+the first rejection: excessive total deficit, a deadline violation,
+or a failed joint placement. A separate parser reconstructs the
+legal choices from sets of color positions. The maximum numbers
+of colors in live prefixes were 9 and 10; the highest numbers
+tried were 10 and 11. The last row therefore covers all $k\ge5$,
+even though its longest live prefix stops just one position before
+the horizon.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+A coloring of the proposed length supplies an allocation and
+a canonical path. Lemmas~\ref{lem:cut} and~\ref{lem:row} and the terminal tests preserve
+that path, and the
+width arguments ensure that its next name is available. Hence it
+would reach the horizon. The third row excludes $D=5$ for all
+$k\ge5$; the first excludes $D=6$ for $k=5$. The last excludes
+$D=7$ with the prefix condition. Restricting a longer coloring
+to $[1,N]$ preserves the weak condition and the specified prefix.
+Thus exclusion at $N=kB(k-1)-D$ gives an upper bound of
+$kB(k-1)-D-1$ in the corresponding class.
+\end{proof}
+
+\section{Verification and limits}
+
+Version 2.1.0 includes the C++17 and Python sources, the Lean
+sources and the driver \texttt{verify\_all.py}. The driver rebuilds
+220 trees with 1031969 attempted edges per implementation.
+It also checks the signed example, corrupts a word, drops rank
+allocations, truncates traces and removes the prefix condition
+from a conditioned certificate. For a positive test it enumerates
+the canonical two-color words of length 8 and three-color words of
+length 23. The conditioned pruning routine, without the prefix
+restriction, accepts all 15 distinct prefixes up to half the
+corresponding length.
+
+Lean 4.36.0 checks 52 theorem declarations across seven modules.
+\texttt{Capacity} and \texttt{Mass} prove the pattern bound and
+deficit identity. \texttt{Bridge} and \texttt{Interior} cover
+ordinary and interior cuts. \texttt{Boundary} and \texttt{Echo}
+treat translations, disjoint charges and a full color class.
+\texttt{Pivot} proves the exception coordinates, left uniqueness
+and arithmetic implications used in repairs. The replay checks
+each module with zero trust and a fresh kernel environment.
+Neither search implementation, the traversal coverage nor
+Theorem~\ref{thm:main} as a whole is formalized in Lean.
+Agreement of the implementations checks the finite calculations;
+both rely on the same mathematical reduction. The $\abcc$
+calculation gives no exclusion at $D=7$ for other prefixes.
+
+\begin{thebibliography}{9}
+\bibitem{ageron}
+Romain Ageron, Paul Casteras, Thibaut Pellerin, Yann Portella,
+Arpad Rimmel and Joanna Tomasik.
+\emph{New lower bounds for Schur and weak Schur numbers}.
+\href{https://arxiv.org/abs/2112.03175v2}{arXiv:2112.03175v2}
+(2022).
+
+\bibitem{release}
+Zining Li.
+\emph{Strict upper bounds for weak Schur numbers and optimal
+two-color shifted templates}.
+Software, version 2.0.0, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25822702}{doi:10.5281/zenodo.25822702}.
+
+\bibitem{masbatin}
+Lucas Masbatin.
+\emph{Schur and weak Schur numbers: state of the art, ten new lower
+bounds, five new templates, and new upper bounds on both, with
+$\WS(k)\le 2\lfloor k!e\rfloor-2$}.
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.24688855}{doi:10.5281/zenodo.24688855}.
+
+\bibitem{rowley}
+Fred Rowley.
+\emph{New lower bounds for weak Schur partitions}.
+Integers \textbf{21} (2021), article A59.
+\href{https://arxiv.org/abs/2011.11292v5}{arXiv:2011.11292v5}.
+\end{thebibliography}
+\end{document}
