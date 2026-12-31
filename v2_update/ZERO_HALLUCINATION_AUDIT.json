@@ -1,0 +1,93 @@
+{
+  "slug": "weak-schur-upper-bounds-v2",
+  "batch": 2,
+  "action": "UPGRADE",
+  "repo": "kingsgold/weak-schur-upper-bounds",
+  "version": "2.0.0",
+  "author": "Zining Li",
+  "source_audits": [
+    {
+      "file": "audit_r60_codex.json",
+      "passed": true,
+      "info": "PASS"
+    },
+    {
+      "file": "audit_r61_codex.json",
+      "passed": true,
+      "info": "PASS"
+    },
+    {
+      "file": "audit_r62_codex.json",
+      "passed": true,
+      "info": "PASS"
+    }
+  ],
+  "source_audits_passed": true,
+  "all_passed": true,
+  "copied_files": 47,
+  "skipped_count": 22,
+  "skipped_sample": [
+    [
+      "r60_codex/STATUS.md",
+      "excluded_name"
+    ],
+    [
+      "r60_codex/audit.py",
+      "privacy:host_r730xd,tool_r730xd_slot"
+    ],
+    [
+      "r60_codex/codex.pid",
+      "excluded_ext:.pid"
+    ],
+    [
+      "r60_codex/codex_prompt.txt",
+      "privacy:home_path,host_r730xd,host_devbox1,tool_r730xd_slot,ip_vtc"
+    ],
+    [
+      "r60_codex/codex_run.log",
+      "excluded_ext:.log"
+    ],
+    [
+      "r60_codex/experiments.md",
+      "excluded_name"
+    ],
+    [
+      "r60_codex/slot.sh",
+      "privacy:host_r730xd,tool_r730xd_slot"
+    ],
+    [
+      "r61_codex/STATUS.md",
+      "excluded_name"
+    ],
+    [
+      "r61_codex/audit.py",
+      "privacy:host_r730xd,tool_r730xd_slot"
+    ],
+    [
+      "r61_codex/codex.pid",
+      "excluded_ext:.pid"
+    ],
+    [
+      "r61_codex/codex_prompt.txt",
+      "privacy:home_path,host_r730xd,host_devbox1,tool_r730xd_slot,ip_vtc"
+    ],
+    [
+      "r61_codex/codex_run.log",
+      "excluded_ext:.log"
+    ]
+  ],
+  "py_syntax_errors": [],
+  "json_errors": [],
+  "scan": {
+    "file_count": 50,
+    "total_bytes": 189288,
+    "lean_files": 6,
+    "privacy_hits": [],
+    "binary_hits": [],
+    "lean_hits": []
+  },
+  "replay": {
+    "status": "SYNTAX_AND_JSON_PASS",
+    "detail": "py_checked=21 err=0, json_checked=0 err=0; upstream cold audit receipts all_passed=True."
+  }
+}

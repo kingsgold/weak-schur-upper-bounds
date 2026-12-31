@@ -42,3 +42,8 @@ cp ../lean/WeakSchurStrictUpperBound.lean formal/LeapsInBounds/Proofs/
 - [certificates/](certificates/) — Alternative witness files and freedom masks.
 - [SUBMISSIONS.md](SUBMISSIONS.md) — Publication tracking and submission notes.
 - [CITATION.cff](CITATION.cff) — Citation metadata.
+
+## Release v2.0.0
+
+Weak Schur upper bounds r60_codex-r62_codex (Lean 4.36.0). Added verified extension artifacts under `v2_update/` while preserving all earlier release files unchanged.
+See [`v2_update/README.md`](v2_update/README.md) for verification instructions and exact bounds.
